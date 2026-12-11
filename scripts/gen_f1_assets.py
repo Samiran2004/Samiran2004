@@ -214,4 +214,41 @@ def footer():
 </svg>
 '''
 open(os.path.join(OUT, "finish.svg"), "w").write(footer())
+# ------------------------------------------------------------------ 3D garage call-to-action banner
+def garage_banner():
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="130" viewBox="0 0 1200 130" role="img" aria-label="Enter the 3D garage: interactive 360 degree model, six camera presets, night race mode, photo mode">
+  <defs>{CARBON}{RED}{SWEEP}{GLOW}
+    <clipPath id="c"><rect x="1" y="1" width="1198" height="128" rx="14"/></clipPath>
+  </defs>
+  <style>
+    .sw {{ animation: sw 4s ease-in-out infinite; }}
+    @keyframes sw {{ 0% {{ transform: translateX(-300px); }} 45%,100% {{ transform: translateX(1400px); }} }}
+    .rot {{ transform-box: fill-box; transform-origin: center; animation: rot 6s linear infinite; }}
+    @keyframes rot {{ to {{ transform: rotate(360deg); }} }}
+    .pl {{ animation: pl 1.4s ease-in-out infinite; }}
+    @keyframes pl {{ 50% {{ opacity: .45; }} }}
+    .go {{ transform-box: fill-box; transform-origin: center; animation: go 1.4s ease-in-out infinite; }}
+    @keyframes go {{ 50% {{ transform: scale(1.06); }} }}
+  </style>
+  <g clip-path="url(#c)">
+    <rect width="1200" height="130" fill="url(#carbon)"/>
+    <g transform="skewX(-18)"><rect x="0" y="0" width="220" height="130" fill="url(#sweep)" class="sw"/></g>
+    <rect x="0" y="124" width="1200" height="6" fill="url(#red)"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="128" rx="14" fill="none" stroke="#2a2a2e" stroke-width="2"/>
+  <g transform="translate(78,62)">
+    <ellipse rx="40" ry="14" cy="20" fill="none" stroke="#ff2800" stroke-opacity=".35" stroke-width="2"/>
+    <g class="rot"><circle r="36" fill="none" stroke="#ff2800" stroke-width="3" stroke-dasharray="40 16" filter="url(#glow)"/></g>
+    <text y="10" text-anchor="middle" font-family="{SANS}" font-size="26" font-weight="900" font-style="italic" fill="#fff">3D</text>
+  </g>
+  <text x="140" y="56" font-family="{SANS}" font-size="34" font-weight="900" font-style="italic" fill="#fff">ENTER THE <tspan fill="#ff2800">3D GARAGE</tspan></text>
+  <text x="142" y="88" font-family="{MONO}" font-size="13" fill="#a9a9b0" letter-spacing="3">360° WEBGL · 6 CAMERAS · NIGHT RACE · PHOTO MODE</text>
+  <g class="go" transform="translate(930,38)">
+    <path d="M14 0H236L222 56H0Z" fill="url(#red)" filter="url(#glow)"/>
+    <text x="118" y="36" text-anchor="middle" font-family="{SANS}" font-size="20" font-weight="900" font-style="italic" fill="#fff" letter-spacing="1">▶ LIGHTS OUT</text>
+  </g>
+  <text x="1045" y="114" text-anchor="middle" font-family="{MONO}" font-size="10" fill="#ff2800" letter-spacing="3" class="pl">CLICK TO DRIVE IN</text>
+</svg>
+'''
+open(os.path.join(OUT, "garage-banner.svg"), "w").write(garage_banner())
 print("ok")

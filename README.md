@@ -8,6 +8,7 @@
   <a href="https://github.com/Samiran2004?tab=followers"><img src="https://img.shields.io/github/followers/Samiran2004?label=TIFOSI&style=for-the-badge&color=ff2800&labelColor=0b0b0d&logo=github" alt="Followers"/></a>
   <img src="https://komarev.com/ghpvc/?username=Samiran2004&label=GRANDSTAND%20VIEWS&color=ff2800&style=for-the-badge" alt="Profile views"/>
   <img src="https://img.shields.io/badge/B.TECH_CSE-CLASS_OF_'26-ffd400?style=for-the-badge&labelColor=0b0b0d" alt="B.Tech CSE '26"/>
+  <a href="https://samiran2004.github.io/Samiran2004/"><img src="https://img.shields.io/badge/3D_GARAGE-ENTER_▶-27f26b?style=for-the-badge&labelColor=0b0b0d" alt="Enter the 3D garage"/></a>
 </p>
 
 <p align="center">
@@ -68,6 +69,11 @@ const driver = {
 <img src="./assets/f1/sector2.svg" width="100%" alt="Sector 02 — The Garage: Tech stack and car setup"/>
 
 <img src="./assets/f1/spec.svg" width="100%" alt="SF-04 technical specification: every part of the car mapped to a technology in my stack"/>
+
+<a href="https://samiran2004.github.io/Samiran2004/"><img src="./assets/f1/garage-banner.svg" width="100%" alt="Enter the 3D garage — interactive 360° model"/></a>
+<a href="https://samiran2004.github.io/Samiran2004/"><img src="https://media.sketchfab.com/models/e5ca6cecdc42449283f4bed27360f2a7/thumbnails/e0e8eed1bb4e4a78aa3970e3354539d1/3b4c919fcc634c0aa5ea2ca866c87ce3.jpeg" width="100%" alt="2026 Ferrari SF-26 3D model — click to explore it in the 3D garage"/></a>
+
+<p align="center"><sub>🏎️ <b><a href="https://samiran2004.github.io/Samiran2004/">Open the interactive 3D Garage →</a></b> &nbsp;·&nbsp; Model: <a href="https://sketchfab.com/3d-models/2026-ferrari-sf-26-e5ca6cecdc42449283f4bed27360f2a7">2026 Ferrari SF-26</a> by <a href="https://sketchfab.com/Tyler_Dave">Dave Love SketchFab</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · fan-made, not affiliated with Ferrari or F1</sub></p>
 
 <div align="center">
 

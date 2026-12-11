@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Garage · Samiran Samanta #04</title>
+  <meta name="description" content="Interactive 3D garage: explore the 2026 Ferrari SF-26 in a Formula 1 pit-wall HUD. Built by Samiran Samanta." />
+  <meta property="og:title" content="3D Garage · Samiran Samanta #04" />
+  <meta property="og:description" content="Interactive 3D garage with an F1 pit-wall HUD." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff2800'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial' font-weight='900' font-style='italic' font-size='17' fill='white'%3E04%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --red: #ff2800; --red-d: #c40d00; --ink: #f2f2f2; --mute: #8b8b93;
+      --panel: rgba(8, 8, 10, .72); --line: rgba(255, 255, 255, .09);
+      --green: #27f26b; --purple: #b06cff; --yellow: #ffd400;
+      --mono: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #050506; color: var(--ink); font-family: var(--sans); overflow: hidden; }
+    body::before {               /* carbon weave */
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 55%, rgba(255, 40, 0, .14), transparent 60%),
+        repeating-conic-gradient(#0b0b0d 0 25%, #111114 0 50%) 0 0 / 8px 8px;
+    }
+
+    /* ---------- viewer ---------- */
+    #stage { position: fixed; inset: 0; z-index: 1; }
+    #viewer { width: 100%; height: 100%; border: 0; display: block; opacity: 0; transition: opacity 1.2s ease; }
+    body.ready #viewer { opacity: 1; }
+
+    /* ---------- HUD chrome ---------- */
+    .hud { position: fixed; z-index: 3; pointer-events: none; }
+    .hud > * { pointer-events: auto; }
+    .panel {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .45);
+    }
+    .tag { font: 700 11px/1 var(--mono); letter-spacing: .22em; color: var(--red); text-transform: uppercase; }
+    .mute { color: var(--mute); }
+
+    header.hud { top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; }
+    header::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--red), var(--red-d)); }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .num {
+      font: 900 italic 26px/1 var(--sans); color: #fff; background: var(--red);
+      padding: 8px 14px 8px 10px; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+    }
+    .brand b { font: 900 italic 20px/1 var(--sans); letter-spacing: .02em; }
+    .brand b span { color: var(--red); }
+    .brand small { display: block; margin-top: 4px; font: 11px/1 var(--mono); letter-spacing: .25em; color: var(--mute); }
+    .top-right { display: flex; gap: 10px; align-items: center; }
+    .pill { display: flex; align-items: center; gap: 8px; padding: 9px 14px; font: 700 11px/1 var(--mono); letter-spacing: .18em; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+    a.pill { color: var(--ink); text-decoration: none; transition: border-color .2s, color .2s; }
+    a.pill:hover { border-color: var(--red); color: var(--red); }
+
+    /* telemetry (left) */
+    #telemetry { left: 22px; top: 92px; width: 280px; padding: 18px; }
+    #telemetry h2 { font: 900 italic 28px/1.05 var(--sans); margin: 10px 0 4px; }
+    #telemetry h2 span { color: var(--red); }
+    .spec { margin-top: 14px; display: grid; gap: 10px; }
+    .spec div { display: flex; justify-content: space-between; gap: 10px; font: 12px/1.3 var(--mono); border-bottom: 1px dashed var(--line); padding-bottom: 8px; }
+    .spec dt { color: var(--mute); letter-spacing: .12em; }
+    .spec dd { color: var(--ink); font-weight: 700; text-align: right; }
+    .leds { display: flex; gap: 5px; margin-top: 16px; }
+    .leds i { flex: 1; height: 8px; border-radius: 4px; background: #1d1d22; }
+    .leds i.on { animation: led 2.2s infinite; }
+    .leds i:nth-child(-n+5).on { --c: var(--green); } .leds i:nth-child(n+6):nth-child(-n+10).on { --c: var(--red); } .leds i:nth-child(n+11).on { --c: #2f7bff; }
+    @keyframes led { 0% { background: #1d1d22; } 10%, 80% { background: var(--c); box-shadow: 0 0 8px var(--c); } 82%, 100% { background: #1d1d22; } }
+
+    /* camera dock (bottom) */
+    #dock { left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; width: max-content; max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none; }
+    #dock::-webkit-scrollbar { display: none; }
+    #dock button {
+      all: unset; flex: none; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-width: 104px;
+      padding: 10px 14px; border-radius: 8px; border: 1px solid transparent; transition: background .2s, border-color .2s, transform .15s;
+    }
+    #dock button:hover { background: rgba(255, 255, 255, .05); transform: translateY(-2px); }
+    #dock button:focus-visible { border-color: var(--red); }
+    #dock button.active { background: rgba(255, 40, 0, .14); border-color: rgba(255, 40, 0, .6); }
+    #dock .k { font: 700 10px/1 var(--mono); color: var(--mute); letter-spacing: .2em; }
+    #dock .l { font: 800 italic 14px/1 var(--sans); }
+    #dock .sep { width: 1px; background: var(--line); margin: 4px 4px; }
+
+    /* sector timing (right) */
+    #timing { right: 22px; top: 92px; width: 250px; padding: 16px 18px; }
+    .sectors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0 10px; }
+    .sectors i { height: 6px; border-radius: 3px; background: #1d1d22; position: relative; overflow: hidden; }
+    .sectors i::after { content: ""; position: absolute; inset: 0; background: var(--c); transform: scaleX(0); transform-origin: left; animation: fill 4s cubic-bezier(.4, 0, .2, 1) infinite; animation-delay: var(--d); }
+    @keyframes fill { 0% { transform: scaleX(0); } 25%, 85% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+    .lap { font: 700 28px/1 var(--mono); }
+    .lap small { font-size: 11px; color: var(--purple); letter-spacing: .2em; margin-left: 6px; }
+    .mini { margin-top: 12px; display: grid; gap: 6px; font: 12px/1.3 var(--mono); }
+    .mini div { display: flex; justify-content: space-between; }
+    #camread { margin-top: 12px; font: 11px/1.5 var(--mono); color: var(--mute); }
+
+    /* credit (bottom-left) */
+    #credit { left: 22px; bottom: 100px; padding: 10px 14px; font: 12px/1.5 var(--mono); max-width: 320px; }
+    #credit a { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--red); }
+    #credit p + p { margin-top: 4px; font-size: 10px; color: var(--mute); }
+
+    /* toast */
+    #toast { left: 50%; top: 84px; transform: translate(-50%, -10px); padding: 10px 16px; font: 700 12px/1 var(--mono); letter-spacing: .18em; opacity: 0; transition: .3s; pointer-events: none; }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- start-lights loader ---------- */
+    #loader { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 26px; background: rgba(5, 5, 6, .92); transition: opacity .8s ease .2s, visibility 0s 1s; }
+    body.ready #loader { opacity: 0; visibility: hidden; }
+    .gantry { display: flex; gap: 14px; padding: 14px 18px; border-radius: 14px; background: #0a0a0c; border: 1px solid #222; }
+    .pod { display: grid; gap: 10px; padding: 10px; border-radius: 10px; background: #050506; border: 1px solid #2b2b30; }
+    .pod i { width: 34px; height: 34px; border-radius: 50%; background: #2a0606; transition: background .15s, box-shadow .15s; }
+    .pod.on i { background: #ff1a1a; box-shadow: 0 0 22px #ff1a1a, 0 0 4px #fff inset; }
+    body.out .pod i { background: #2a0606 !important; box-shadow: none !important; }
+    #loadtxt { font: 700 13px/1 var(--mono); letter-spacing: .4em; color: var(--mute); }
+    body.out #loadtxt { color: var(--green); text-shadow: 0 0 12px var(--green); }
+    .bar { width: 320px; height: 4px; border-radius: 2px; background: #1d1d22; overflow: hidden; }
+    .bar b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--red), #ff7a5c); transition: width .3s; }
+
+    /* night mode tint on chrome */
+    body.night { --panel: rgba(4, 6, 14, .74); }
+    body.night::before { background: radial-gradient(ellipse at 50% 55%, rgba(47, 123, 255, .14), transparent 60%), repeating-conic-gradient(#07080d 0 25%, #0b0c12 0 50%) 0 0 / 8px 8px; }
+
+    /* responsive */
+    @media (max-width: 1100px) { #timing { display: none; } }
+    @media (max-width: 1360px) { #dock button { min-width: 0; } }
+    @media (max-width: 760px) {
+      #telemetry, #credit p + p, .brand small, .top-right .pill:not(a) { display: none; }
+      #dock button { min-width: 0; padding: 8px 10px; } #dock .k { display: none; }
+      #credit { bottom: auto; top: 70px; left: 12px; right: 12px; max-width: none; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <iframe id="viewer" title="2026 Ferrari SF-26 — interactive 3D model" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+  </div>
+
+  <!-- start lights while the model streams in -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="gantry" aria-hidden="true">
+      <div class="pod"><i></i><i></i></div><div class="pod"><i></i><i></i></div><div class="pod"><i></i><i></i></div><div class="pod"><i></i><i></i></div><div class="pod"><i></i><i></i></div>
+    </div>
+    <div id="loadtxt">LOADING THE GARAGE</div>
+    <div class="bar"><b id="bar"></b></div>
+  </div>
+
+  <header class="hud">
+    <a class="brand" href="https://github.com/Samiran2004">
+      <span class="num">04</span>
+      <span><b>SAMIRAN <span>SAMANTA</span></b><small>3D GARAGE · PIT WALL</small></span>
+    </a>
+    <div class="top-right">
+      <span class="pill panel"><span class="dot"></span>LIVE · WEBGL</span>
+      <a class="pill panel" href="https://github.com/Samiran2004">← BACK TO PROFILE</a>
+    </div>
+  </header>
+
+  <aside id="telemetry" class="hud panel" aria-label="Car specification">
+    <div class="tag">Car of the season</div>
+    <h2>FERRARI <span>SF-26</span></h2>
+    <div class="mute" style="font:12px/1.4 var(--mono)">2026 regulations · new era</div>
+    <dl class="spec">
+      <div><dt>POWER UNIT</dt><dd>1.6 V6 turbo hybrid</dd></div>
+      <div><dt>POWER SPLIT</dt><dd>~50% ICE · ~50% ERS</dd></div>
+      <div><dt>AERO</dt><dd>Active aerodynamics</dd></div>
+      <div><dt>FUEL</dt><dd>100% sustainable</dd></div>
+      <div><dt>WHEELBASE</dt><dd>≤ 3,400 mm</dd></div>
+      <div><dt>WIDTH</dt><dd>1,900 mm</dd></div>
+    </dl>
+    <div class="leds" aria-hidden="true"></div>
+  </aside>
+
+  <aside id="timing" class="hud panel" aria-label="Session">
+    <div class="tag">Session · garage</div>
+    <div class="sectors" aria-hidden="true"><i style="--c:var(--purple);--d:0s"></i><i style="--c:var(--green);--d:.4s"></i><i style="--c:var(--purple);--d:.8s"></i></div>
+    <div class="lap">1:10.999<small>PB</small></div>
+    <div class="mini">
+      <div><span class="mute">DRIVER</span><span>SAMANTA #04</span></div>
+      <div><span class="mute">CAMERA</span><span id="camname">TURNTABLE</span></div>
+      <div><span class="mute">MODE</span><span id="modename">DAY</span></div>
+    </div>
+    <div id="camread">drag to orbit · scroll to zoom · keys 1–6</div>
+  </aside>
+
+  <nav id="dock" class="hud panel" aria-label="Camera presets">
+    <button data-cam="hero" class="active"><span class="k">1</span><span class="l">Hero 3/4</span></button>
+    <button data-cam="front"><span class="k">2</span><span class="l">Front wing</span></button>
+    <button data-cam="side"><span class="k">3</span><span class="l">Side profile</span></button>
+    <button data-cam="rear"><span class="k">4</span><span class="l">Rear · DRS</span></button>
+    <button data-cam="top"><span class="k">5</span><span class="l">Top down</span></button>
+    <button data-cam="spin"><span class="k">6</span><span class="l">Turntable</span></button>
+    <span class="sep" aria-hidden="true"></span>
+    <button data-act="night"><span class="k">N</span><span class="l">Night race</span></button>
+    <button data-act="shot"><span class="k">P</span><span class="l">Photo mode</span></button>
+    <button data-act="full"><span class="k">F</span><span class="l">Fullscreen</span></button>
+  </nav>
+
+  <footer id="credit" class="hud panel">
+    <p>Model: <a href="https://sketchfab.com/3d-models/2026-ferrari-sf-26-e5ca6cecdc42449283f4bed27360f2a7" target="_blank" rel="noopener nofollow">2026 Ferrari SF-26</a> by <a href="https://sketchfab.com/Tyler_Dave" target="_blank" rel="noopener nofollow">Dave Love SketchFab</a> on <a href="https://sketchfab.com" target="_blank" rel="noopener nofollow">Sketchfab</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+    <p>Fan-made garage. Not affiliated with Scuderia Ferrari or Formula 1.</p>
+  </footer>
+
+  <div id="toast" class="hud panel"></div>
+
+  <script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+  <script>
+  (() => {
+    const UID = "e5ca6cecdc42449283f4bed27360f2a7";
+    const iframe = document.getElementById("viewer");
+    const $ = (s) => document.querySelector(s);
+    const pods = [...document.querySelectorAll(".pod")];
+    const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1800); };
+
+    // shift-light strip
+    $(".leds").innerHTML = Array.from({ length: 15 }, (_, i) => `<i class="on" style="animation-delay:${i * .07}s"></i>`).join("");
+
+    // ---- start lights: light up with load progress, then "lights out" ----
+    let lit = 0;
+    const setProgress = (p) => {
+      $("#bar").style.width = Math.round(p * 100) + "%";
+      const n = Math.min(5, Math.floor(p * 5.01));
+      while (lit < n) pods[lit++].classList.add("on");
+    };
+    const lightsOut = () => {
+      setProgress(1);
+      setTimeout(() => {
+        document.body.classList.add("out");
+        $("#loadtxt").textContent = "LIGHTS OUT AND AWAY WE GO";
+        setTimeout(() => document.body.classList.add("ready"), 700);
+      }, 450);
+    };
+
+    // ---- camera maths: orbit around the model's target ----
+    // Sketchfab world space is Z-up.  FRONT_AZ = azimuth (deg) of the camera when it
+    // looks at the nose; calibrated for this model.
+    const FRONT_AZ = -90;
+    let api, target = [0, 0, 0], radius = 5, spinning = false, spinTimer = null, night = false;
+    const rad = (d) => (d * Math.PI) / 180;
+    const orbit = (az, el, k = 1) => {
+      const a = rad(FRONT_AZ + az), e = rad(el), r = radius * k;
+      return [target[0] + r * Math.cos(e) * Math.cos(a), target[1] + r * Math.cos(e) * Math.sin(a), target[2] + r * Math.sin(e)];
+    };
+    const CAMS = {
+      hero:  { az: 35,  el: 14, k: 1.0,  name: "HERO 3/4" },
+      front: { az: 0,   el: 10, k: 0.95, name: "FRONT WING" },
+      side:  { az: 90,  el: 4,  k: 1.55, name: "SIDE PROFILE" },
+      rear:  { az: 180, el: 16, k: 0.8,  name: "REAR · DRS" },
+      top:   { az: 90,  el: 80, k: 1.6,  name: "TOP DOWN" },
+    };
+    const markActive = (key) => document.querySelectorAll("#dock [data-cam]").forEach((b) => b.classList.toggle("active", b.dataset.cam === key));
+    const stopSpin = () => { spinning = false; clearInterval(spinTimer); spinTimer = null; };
+    const fly = (key) => {
+      if (!api) return;
+      stopSpin();
+      const c = CAMS[key];
+      api.setCameraLookAt(orbit(c.az, c.el, c.k), target, 1.6);
+      $("#camname").textContent = c.name; markActive(key);
+    };
+    const spin = () => {
+      if (!api) return;
+      stopSpin(); spinning = true; markActive("spin"); $("#camname").textContent = "TURNTABLE";
+      let az = 35;
+      const step = () => { az = (az + 24) % 360; api.setCameraLookAt(orbit(az, 12, 1.25), target, 1.2); };
+      step(); spinTimer = setInterval(step, 1150);
+    };
+
+    const toggleNight = () => {
+      if (!api) return;
+      night = !night;
+      document.body.classList.toggle("night", night);
+      $("#modename").textContent = night ? "NIGHT RACE" : "DAY";
+      api.setPostProcessing({
+        enable: true,
+        bloomEnable: night, bloomFactor: 0.9, bloomThreshold: 0.6, bloomRadius: 0.4,
+        vignetteEnable: true, vignetteAmount: night ? 0.55 : 0.25, vignetteHardness: 0.5,
+        toneMappingEnable: true, toneMappingExposure: night ? 0.75 : 1.0, toneMappingContrast: night ? 0.25 : 0.05, toneMappingSaturation: night ? 1.15 : 1.0,
+      });
+      toast(night ? "UNDER THE LIGHTS · NIGHT RACE" : "DAY SESSION");
+    };
+
+    const photo = () => {
+      if (!api) return;
+      api.getScreenShot(1920, 1080, "image/png", (err, data) => {
+        if (err) return toast("PHOTO FAILED");
+        const a = document.createElement("a");
+        a.href = data; a.download = "sf-26-pit-photo.png"; a.click();
+        toast("PIT PHOTO SAVED");
+      });
+    };
+    const full = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
+
+    // ---- controls ----
+    $("#dock").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.cam === "spin") spin();
+      else if (b.dataset.cam) fly(b.dataset.cam);
+      else ({ night: toggleNight, shot: photo, full })[b.dataset.act]();
+    });
+    const KEYS = { 1: "hero", 2: "front", 3: "side", 4: "rear", 5: "top" };
+    addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (KEYS[k]) fly(KEYS[k]);
+      else if (k === "6") spin();
+      else if (k === "n") toggleNight();
+      else if (k === "p") photo();
+      else if (k === "f") full();
+    });
+
+    // ---- boot the viewer ----
+    const fallback = () => { iframe.src = `https://sketchfab.com/models/${UID}/embed?autospin=0.2&autostart=1&ui_theme=dark&dnt=1`; lightsOut(); };
+    if (!window.Sketchfab) return fallback();
+
+    let fake = 0;
+    const tick = setInterval(() => setProgress((fake = Math.min(0.75, fake + 0.06))), 350);
+    const client = new Sketchfab("1.12.1", iframe);
+    client.init(UID, {
+      autostart: 1, preload: 1, camera: 0, transparent: 1, dnt: 1,
+      ui_theme: "dark", ui_infos: 0, ui_controls: 0, ui_stop: 0, ui_inspector: 0, ui_settings: 0,
+      ui_help: 0, ui_hint: 0, ui_annotations: 0, ui_fullscreen: 0, ui_vr: 0, ui_ar: 0, ui_loading: 0,
+      success(a) {
+        api = a;
+        api.start();
+        api.addEventListener("viewerready", () => {
+          clearInterval(tick);
+          api.getCameraLookAt((err, cam) => {
+            if (!err) {
+              target = cam.target;
+              radius = Math.hypot(...cam.position.map((v, i) => v - cam.target[i]));
+            }
+            window.__garage = { api, target, radius, orbit, CAMS };
+            lightsOut();
+            setTimeout(() => fly("hero"), 900);
+          });
+        });
+      },
+      error() { clearInterval(tick); fallback(); },
+    });
+    setTimeout(() => { if (!document.body.classList.contains("ready")) lightsOut(); }, 25000);
+  })();
+  </script>
+</body>
+</html>
