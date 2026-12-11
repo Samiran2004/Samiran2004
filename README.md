@@ -1,198 +1,164 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="light_mode.svg" />
-  <img alt="Samiran2004's GitHub profile" src="dark_mode.svg" />
-</picture>
-
-<div align="center">
-  <img src="./assets/pro_banner_v2.svg" width="100%" alt="Scuderia Ferrari Pro Banner" />
-</div>
-
-<h1 align="center">🏎️ FORZA FERRARI! Welcome to the Pit Stop! 🏁</h1>
-
-<p align="center">
-  <a href="https://github.com/Samiran2004">
-    <img src="https://readme-typing-svg.herokuapp.com?lines=Full+Stack+Engineer+%7C+Node.js+%26+React;Racing+Through+Code+Like+A+Ferrari+SF-24;Building+High-Performance+AI+Engines;Practicing+DSA+Daily+%7C+Python+%26+Java;Scuderia+Ferrari+Tifosi+🏎️;&font=Fira+Code&center=true&width=750&height=100&color=E32636&vCenter=true&size=22" alt="Typing SVG"/>
-  </a>
-</p>
-
-<p align="center">
-  <img src="./assets/neon_divider.svg" width="100%" alt="Neon Divider"/>
-</p>
-
-## <img src="./assets/f1_lights.svg" height="28" style="vertical-align: middle;" alt="F1 Lights"/> 🚦 Lights Out and Away We Go! — I'm Samiran Samanta!
-
-<img align="right" src="./assets/steering_wheel_4k.svg" width="550" alt="F1 Steering Wheel Dashboard"/>
-
-A passionate **Full Stack Developer** from **India 🇮🇳**, engineering high-performance web apps with the precision of an F1 aerodynamicist.
-I love turning ideas into reality through clean code, thoughtful architecture, and pushing the limits of speed and scalability!
-
-<div align="center">
-  <img src="./assets/driver_id_card_v4.svg" width="100%" alt="Driver ID Card"/>
-</div>
-
-> *"Can architect full-stack apps while sipping chai ☕, debug backends at 200mph 🏎️, and execute a perfect 2.0-second pit stop for code deployments!"*
-
-<br clear="right"/>
-
-### 🔗 Team Telemetry (Connect with Me)
-
-<p>
-  <a href="https://x.com/SmrSmt147270" target="_blank">
-    <img src="https://img.shields.io/badge/Twitter-%23E32636.svg?style=for-the-badge&logo=Twitter&logoColor=white" alt="Twitter"/>
-  </a>&nbsp;
-  <a href="https://www.linkedin.com/in/samiransamanta/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-%23E32636.svg?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>&nbsp;
-  <a href="https://github.com/Samiran2004" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-%23E32636.svg?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  </a>&nbsp;
-  <a href="https://samiransamantaportfolio.netlify.app/" target="_blank">
-    <img src="https://img.shields.io/badge/Portfolio-%23E32636.svg?style=for-the-badge&logo=Google-Chrome&logoColor=white" alt="Portfolio"/>
-  </a>&nbsp;
-  <a href="https://leetcode.com/u/SAMIRAN2004/" target="_blank">
-    <img src="https://img.shields.io/badge/LeetCode-%23E32636.svg?style=for-the-badge&logo=LeetCode&logoColor=white" alt="LeetCode"/>
-  </a>&nbsp;
-  <a href="https://www.geeksforgeeks.org/user/samiransaats0/" target="_blank">
-    <img src="https://img.shields.io/badge/GeeksforGeeks-%23E32636.svg?style=for-the-badge&logo=geeksforgeeks&logoColor=white" alt="GeeksForGeeks"/>
-  </a>
-</p>
-
-<a href="https://trendshift.io/developers/2235" target="_blank">
-  <img src="https://trendshift.io/api/badge/developers/2235" alt="Samiran2004 | Trendshift" width="250" height="55"/>
+<!-- ═══════════════════════════════  GRID · LIGHTS OUT  ═══════════════════════════════ -->
+<a href="https://samiransamantaportfolio.netlify.app/">
+  <img src="./assets/f1/hero.svg" width="100%" alt="Samiran Samanta — Full Stack Engineer. Lights out and away we go!"/>
 </a>
 
 <p align="center">
-  <img src="./assets/neon_divider.svg" width="100%" alt="Neon Divider"/>
+  <a href="https://samiransamantaportfolio.netlify.app/"><img src="https://img.shields.io/badge/PIT_WALL-PORTFOLIO-ff2800?style=for-the-badge&labelColor=0b0b0d" alt="Portfolio"/></a>
+  <a href="https://github.com/Samiran2004?tab=followers"><img src="https://img.shields.io/github/followers/Samiran2004?label=TIFOSI&style=for-the-badge&color=ff2800&labelColor=0b0b0d&logo=github" alt="Followers"/></a>
+  <img src="https://komarev.com/ghpvc/?username=Samiran2004&label=GRANDSTAND%20VIEWS&color=ff2800&style=for-the-badge" alt="Profile views"/>
+  <img src="https://img.shields.io/badge/B.TECH_CSE-CLASS_OF_'26-ffd400?style=for-the-badge&labelColor=0b0b0d" alt="B.Tech CSE '26"/>
 </p>
 
-## 🏎️ Scuderia Source Code (About Me)
-
-<div align="center">
-  <img src="./assets/3d_code_terminal.svg" width="100%" alt="3D Code Terminal"/>
-</div>
-
 <p align="center">
-  <img src="./assets/neon_divider.svg" width="100%" alt="Neon Divider"/>
-</p>
-
-## 🔧 Engineering Setup (Tech Stack & Tools)
-
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=python,java,js,ts,react,nodejs,express,fastapi,mongodb,redis,mysql,aws,docker,linux,git,github,vscode&perline=9&theme=dark" alt="Tech Stack"/>
+  <a href="https://github.com/Samiran2004">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=FF2800&center=true&vCenter=true&width=820&height=50&lines=Full+Stack+Engineer+%7C+Node.js+%C2%B7+React+%C2%B7+TypeScript;Building+AI-powered+products+at+race+pace+%F0%9F%8F%8E%EF%B8%8F;Data+Engineering+%2B+ML+in+the+development+pipeline;DSA+every+day+%7C+Python+%26+Java;Box+box+%E2%80%94+shipping+to+production+%F0%9F%9A%80" alt="Team radio typing"/>
   </a>
 </p>
 
-<p align="center">
-  <img src="./assets/neon_divider.svg" width="100%" alt="Neon Divider"/>
-</p>
+<img src="./assets/f1/kerb.svg" width="100%" alt=""/>
 
-## 🏁 Track Record (GitHub Stats)
+<!-- ═══════════════════════════════  SECTOR 01 · ABOUT  ═══════════════════════════════ -->
+<img src="./assets/f1/sector1.svg" width="100%" alt="Sector 01 — Lights Out: About the driver"/>
 
-<table width="100%" align="center">
-  <tr>
-    <td width="50%" align="center">
-      <h4>📈 Championship Points (Summary)</h4>
-      <a href="https://github.com/Samiran2004">
-        <img src="https://github-readme-stats.vercel.app/api?username=Samiran2004&show_icons=true&bg_color=0a0a0a&title_color=ff2800&text_color=ffffff&icon_color=ff2800&border_color=333333&hide_border=true" alt="Profile Summary" width="100%"/>
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <h4>🔥 Lap Streak</h4>
-      <a href="https://github.com/Samiran2004">
-        <img src="https://streak-stats.demolab.com?user=Samiran2004&background=0a0a0a&border=333333&stroke=ff2800&ring=ff2800&fire=ff2800&currStreakNum=ffffff&currStreakLabel=ff2800&sideNums=ffffff&sideLabels=ffffff&dates=aaaaaa&hide_border=true" alt="Streak Stats" width="100%"/>
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <h4>📌 Latest Upgrade (Project)</h4>
-      <a href="https://github.com/Samiran2004/Habitlog">
-        <img src="https://github-readme-stats.vercel.app/api/pin/?username=Samiran2004&repo=Habitlog&bg_color=0a0a0a&title_color=ff2800&text_color=ffffff&icon_color=ff2800&border_color=333333&hide_border=true" alt="Habitlog" width="100%"/>
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <h4>🗂️ Engine Components (Top Languages)</h4>
-      <a href="https://github.com/Samiran2004">
-        <img src="https://github-readme-stats.vercel.app/api/top-langs?username=Samiran2004&show_icons=true&locale=en&bg_color=0a0a0a&title_color=ff2800&text_color=ffffff&icon_color=ff2800&border_color=333333&layout=compact&hide_border=true" alt="Top Languages" width="100%"/>
-      </a>
-    </td>
-  </tr>
-</table>
+<img src="./assets/f1/telemetry.svg" width="100%" alt="Driver profile and live telemetry"/>
 
-<p align="center">
-  <img src="./assets/neon_divider.svg" width="100%" alt="Neon Divider"/>
-</p>
+> [!TIP]
+> **Race engineer's notes —** I'm **Samiran**, a full stack developer from **Kolkata, India 🇮🇳**. I engineer web apps the way an F1 team engineers a car: clean architecture for the chassis, fast APIs for the power unit, and a UI with zero drag. Right now I'm pushing on **AI-powered products**, levelling up in **data engineering**, and doing **DSA laps every single day**.
 
-## 🏎️ Driver Standings (Competitive Stats)
+```js
+const driver = {
+  name:        "Samiran Samanta",
+  number:      "#04",
+  base:        "Kolkata, India",
+  powerUnit:   ["Node.js", "Express", "FastAPI"],
+  aero:        ["React", "TypeScript", "Tailwind CSS"],
+  fuel:        ["MongoDB", "MySQL", "Redis"],
+  pitCrew:     ["Docker", "AWS", "Linux", "Git"],
+  inDevelopment: ["Data Engineering", "Machine Learning"],
+  raceStrategy: () => "Ship fast. Refactor faster. Never lift.",
+};
+```
 
-<table width="100%" align="center">
-  <tr>
-    <td width="50%" align="center">
-      <h4>
-        <img src="https://img.shields.io/badge/LeetCode-ff2800?style=for-the-badge&logo=leetcode&logoColor=white" height="25" alt="LeetCode"/>
-      </h4>
-      <a href="https://leetcode.com/u/SAMIRAN2004/">
-        <img src="https://leetcard.jacoblin.cool/SAMIRAN2004?ext=activity&theme=dark&font=Fira%20Code&border=0&bg=0a0a0a" alt="LeetCode Stats" width="100%"/>
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <h4>
-        <img src="https://img.shields.io/badge/GeeksforGeeks-ff2800?style=for-the-badge&logo=geeksforgeeks&logoColor=white" height="25" alt="GFG"/>
-      </h4>
-      <a href="https://www.geeksforgeeks.org/user/samiransaats0/">
-        <img src="https://gfgstatscard.vercel.app/samiransaats0" alt="GeeksForGeeks Stats" width="100%"/>
-      </a>
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  <img src="./assets/neon_divider.svg" width="100%" alt="Neon Divider"/>
-</p>
-
-## 🏆 Podium Finishes (Achievements)
-
-<div align="center">
-  <img src="./assets/GSSoC.png" alt="GSSoC" height="90" style="margin: 5px;"/>
-  <img src="./assets/Badge.png" alt="Badge" height="90" style="margin: 5px;"/>
-  <img src="./assets/Evangelist.png" alt="Evangelist" height="90" style="margin: 5px;"/>
-  <img src="./assets/ticket_mentee.png" alt="Mentee" height="90" style="margin: 5px;"/>
-  <img src="./assets/ticket_mentor.png" alt="Mentor" height="90" style="margin: 5px;"/>
-</div>
+<details>
+<summary><b>🎥 Switch to onboard camera</b> — ASCII driver portrait</summary>
 <br/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./dark_mode.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="./light_mode.svg"/>
+  <img alt="ASCII GitHub profile card for Samiran2004" src="./dark_mode.svg" width="100%"/>
+</picture>
+</details>
+
+<img src="./assets/f1/kerb.svg" width="100%" alt=""/>
+
+<!-- ═══════════════════════════════  SECTOR 02 · STACK  ═══════════════════════════════ -->
+<img src="./assets/f1/sector2.svg" width="100%" alt="Sector 02 — The Garage: Tech stack and car setup"/>
+
+<div align="center">
+
+| Car component | Spec |
+| :-- | :-- |
+| 🧠 **Driver skills** · *languages* | <img src="https://skillicons.dev/icons?i=python,java,js,ts,bash&theme=dark" height="44" alt="Python, Java, JavaScript, TypeScript, Bash"/> |
+| 🪽 **Aero package** · *frontend* | <img src="https://skillicons.dev/icons?i=react,html,css,tailwind&theme=dark" height="44" alt="React, HTML, CSS, Tailwind"/> |
+| ⚙️ **Power unit** · *backend* | <img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,fastapi&theme=dark" height="44" alt="Node.js, Express, NestJS, FastAPI"/> |
+| ⛽ **Fuel system** · *databases* | <img src="https://skillicons.dev/icons?i=mongodb,mysql,redis&theme=dark" height="44" alt="MongoDB, MySQL, Redis"/> |
+| 🔧 **Pit crew** · *devops & tools* | <img src="https://skillicons.dev/icons?i=docker,aws,linux,git,github,vscode&theme=dark" height="44" alt="Docker, AWS, Linux, Git, GitHub, VS Code"/> |
+
+</div>
+
+<img src="./assets/f1/kerb.svg" width="100%" alt=""/>
+
+<!-- ═══════════════════════════════  SECTOR 03 · PROJECTS  ═══════════════════════════════ -->
+<img src="./assets/f1/sector3.svg" width="100%" alt="Sector 03 — Race entries: Featured builds"/>
+
 <p align="center">
-  <a href="https://holopin.io/@samiran2004">
-    <img src="https://holopin.me/samiran2004" alt="Holopin Badges"/>
-  </a>
+  <a href="https://github.com/Samiran2004/AdventureNexus"><img src="./assets/f1/entry-adventurenexus.svg" width="49%" alt="AdventureNexus — AI-powered travel planner"/></a>
+  <a href="https://github.com/Samiran2004/SchoolSync"><img src="./assets/f1/entry-schoolsync.svg" width="49%" alt="SchoolSync — school management system"/></a>
+  <a href="https://github.com/Samiran2004/EchoWrite"><img src="./assets/f1/entry-echowrite.svg" width="49%" alt="EchoWrite — social blogging app"/></a>
+  <a href="https://github.com/Samiran2004/Realtime-Tracker"><img src="./assets/f1/entry-realtime-tracker.svg" width="49%" alt="Realtime-Tracker — live tracking app"/></a>
+  <a href="https://github.com/Samiran2004/Typescript_Express_CLI"><img src="./assets/f1/entry-ts-express-cli.svg" width="49%" alt="Typescript_Express_CLI — NPM package"/></a>
+  <a href="https://github.com/Samiran2004/ML-Model-as-API"><img src="./assets/f1/entry-ml-model-api.svg" width="49%" alt="ML-Model-as-API — ML model as a REST API"/></a>
+</p>
+
+<p align="center"><a href="https://github.com/Samiran2004?tab=repositories"><b>🏁 See the full entry list →</b></a></p>
+
+<img src="./assets/f1/kerb.svg" width="100%" alt=""/>
+
+<!-- ═══════════════════════════════  SECTOR 04 · STATS  ═══════════════════════════════ -->
+<img src="./assets/f1/sector4.svg" width="100%" alt="Sector 04 — Race telemetry: GitHub analytics"/>
+
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=Samiran2004&show_icons=true&include_all_commits=true&count_private=true&rank_icon=github&bg_color=0b0b0d&title_color=ff2800&text_color=e6e6e6&icon_color=ff2800&ring_color=ff2800&hide_border=true&custom_title=Championship%20Points" width="49%" alt="GitHub stats"/>
+  <img src="https://streak-stats.demolab.com?user=Samiran2004&background=0B0B0D&ring=FF2800&fire=FF2800&currStreakNum=FFFFFF&currStreakLabel=FF2800&sideNums=FFFFFF&sideLabels=A9A9B0&dates=777777&stroke=2A2A2E&hide_border=true" width="49%" alt="Contribution streak"/>
 </p>
 
 <p align="center">
-  <img src="./assets/neon_divider.svg" width="100%" alt="Neon Divider"/>
-</p>
-
-## 🌟 Pit Wall Motivation
-
-<p align="center">
-  <img src="./assets/scuderia.gif" width="300" alt="Scuderia Ferrari Team"/>
-  <br/>
-  <img src="https://readme-daily-quotes.vercel.app/api?author=Enzo%20Ferrari&quote=%22What%27s%20behind%20you%20doesn%27t%20matter.%22&theme=dark&bg_color=0a0a0a&author_color=ff2800&text_color=ffffff" alt="Quote of the Day"/>
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Samiran2004&bg_color=0b0b0d&color=e6e6e6&line=ff2800&point=ffffff&area=true&area_color=ff2800&title_color=ff2800&hide_border=true&custom_title=Lap%20Chart%20%E2%80%94%20Contribution%20Activity" width="100%" alt="Contribution activity graph"/>
 </p>
 
 <p align="center">
-  <img src="./assets/neon_divider.svg" width="100%" alt="Neon Divider"/>
+  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=Samiran2004&layout=compact&langs_count=8&bg_color=0b0b0d&title_color=ff2800&text_color=e6e6e6&hide_border=true&custom_title=Engine%20Components" width="49%" alt="Top languages"/>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mayhemantt/mayhemantt/Update/svg/Bottom.svg" alt="Footer" width="100%"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Samiran2004/Samiran2004/output/f1-circuit-dark.svg"/>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Samiran2004/Samiran2004/output/f1-circuit-light.svg"/>
+    <img alt="Contribution circuit: a red race line eating through the contribution grid" src="https://raw.githubusercontent.com/Samiran2004/Samiran2004/output/f1-circuit-dark.svg" width="100%"/>
+  </picture>
+</p>
+
+<img src="./assets/f1/kerb.svg" width="100%" alt=""/>
+
+<!-- ═══════════════════════════════  SECTOR 05 · CP  ═══════════════════════════════ -->
+<img src="./assets/f1/sector5.svg" width="100%" alt="Sector 05 — Qualifying: Competitive programming"/>
+
+<p align="center">
+  <a href="https://leetcode.com/u/SAMIRAN2004/"><img src="https://leetcard.jacoblin.cool/SAMIRAN2004?theme=dark&font=Fira%20Code&ext=heatmap&border=0&radius=12&colors=0b0b0d,111114,ffffff,a9a9b0,ff2800,27f26b,ffd400,ff2800" width="49%" alt="LeetCode stats"/></a>
+  <a href="https://www.geeksforgeeks.org/user/samiransaats0/"><img src="https://gfgstatscard.vercel.app/samiransaats0" width="49%" alt="GeeksforGeeks stats"/></a>
+</p>
+
+<img src="./assets/f1/kerb.svg" width="100%" alt=""/>
+
+<!-- ═══════════════════════════════  SECTOR 06 · PODIUM  ═══════════════════════════════ -->
+<img src="./assets/f1/sector6.svg" width="100%" alt="Sector 06 — Podium: Achievements and community"/>
+
+<p align="center">
+  <img src="./assets/GSSoC.png" alt="GSSoC" height="92"/>&nbsp;
+  <img src="./assets/Badge.png" alt="Badge" height="92"/>&nbsp;
+  <img src="./assets/Evangelist.png" alt="Evangelist" height="92"/>&nbsp;
+  <img src="./assets/ticket_mentee.png" alt="Mentee ticket" height="92"/>&nbsp;
+  <img src="./assets/ticket_mentor.png" alt="Mentor ticket" height="92"/>
 </p>
 
 <p align="center">
-  <em>
-    <b>🏁 The race doesn't stop here! 🏁</b><br/>
-    If you want to talk about tech, code, or the next GP, my DMs are always open — jump into my pit lane! 🏎️
-  </em>
-  <br/><br/>
-  <img src="https://komarev.com/ghpvc/?username=Samiran2004&label=Pit%20Lane%20Visits&color=ff2800&style=for-the-badge" alt="Profile Views"/>
+  <a href="https://holopin.io/@samiran2004"><img src="https://holopin.me/samiran2004" alt="Holopin badges"/></a>
 </p>
+
+<p align="center">
+  <a href="https://trendshift.io/developers/2235"><img src="https://trendshift.io/api/badge/developers/2235" alt="Samiran2004 | Trendshift" width="250" height="55"/></a>
+</p>
+
+<img src="./assets/f1/kerb.svg" width="100%" alt=""/>
+
+<!-- ═══════════════════════════════  SECTOR 07 · CONNECT  ═══════════════════════════════ -->
+<img src="./assets/f1/sector7.svg" width="100%" alt="Sector 07 — Team radio: Connect with me"/>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/samiransamanta/"><img src="https://img.shields.io/badge/LinkedIn-0b0b0d?style=for-the-badge&logo=linkedin&logoColor=ff2800" alt="LinkedIn"/></a>
+  <a href="https://x.com/SmrSmt147270"><img src="https://img.shields.io/badge/X-0b0b0d?style=for-the-badge&logo=x&logoColor=ff2800" alt="X"/></a>
+  <a href="https://samiransamantaportfolio.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-0b0b0d?style=for-the-badge&logo=googlechrome&logoColor=ff2800" alt="Portfolio"/></a>
+  <a href="https://leetcode.com/u/SAMIRAN2004/"><img src="https://img.shields.io/badge/LeetCode-0b0b0d?style=for-the-badge&logo=leetcode&logoColor=ff2800" alt="LeetCode"/></a>
+  <a href="https://www.geeksforgeeks.org/user/samiransaats0/"><img src="https://img.shields.io/badge/GeeksforGeeks-0b0b0d?style=for-the-badge&logo=geeksforgeeks&logoColor=ff2800" alt="GeeksforGeeks"/></a>
+  <a href="https://github.com/Samiran2004"><img src="https://img.shields.io/badge/GitHub-0b0b0d?style=for-the-badge&logo=github&logoColor=ff2800" alt="GitHub"/></a>
+</p>
+
+<p align="center">
+  <i>📻 "Want to talk tech, code, or the next Grand Prix? My pit lane is always open — just radio in."</i>
+</p>
+
+<!-- ═══════════════════════════════  CHEQUERED FLAG  ═══════════════════════════════ -->
+<img src="./assets/f1/finish.svg" width="100%" alt="Chequered flag — thanks for watching the race"/>
+
+<p align="center"><sub>Every graphic here is hand-built, animated SVG — headers &amp; cards are generated by <code>scripts/gen_f1_assets.py</code> · 🏎️ powered by chai</sub></p>

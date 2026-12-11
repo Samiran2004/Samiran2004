@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-label="Samiran Samanta — Full Stack Engineer. F1 start lights, lights out and away we go.">
+  <defs>
+    <pattern id="carbon" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#0b0b0d"/>
+      <rect width="4" height="4" fill="#111114"/>
+      <rect x="4" y="4" width="4" height="4" fill="#111114"/>
+    </pattern>
+    <radialGradient id="vignette" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#2a0500" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.85"/>
+    </radialGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff3b1f"/>
+      <stop offset="100%" stop-color="#c40d00"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff4a2a"/>
+      <stop offset="55%" stop-color="#e01400"/>
+      <stop offset="100%" stop-color="#7a0700"/>
+    </linearGradient>
+    <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c1c20"/>
+      <stop offset="100%" stop-color="#070708"/>
+    </linearGradient>
+    <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff2800" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#ff2800" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="streakW" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="nameClip"><rect x="0" y="150" width="1200" height="110"/></clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .mono { font-family: SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace; }
+
+    /* ---------- START LIGHTS (6s loop) ---------- */
+    .lit { opacity: 0; }
+    .l1 { animation: l1 6s infinite; } .l2 { animation: l2 6s infinite; }
+    .l3 { animation: l3 6s infinite; } .l4 { animation: l4 6s infinite; }
+    .l5 { animation: l5 6s infinite; }
+    @keyframes l1 { 0%,7.9% {opacity:0} 8%,61.9% {opacity:1} 62%,100% {opacity:0} }
+    @keyframes l2 { 0%,17.9% {opacity:0} 18%,61.9% {opacity:1} 62%,100% {opacity:0} }
+    @keyframes l3 { 0%,27.9% {opacity:0} 28%,61.9% {opacity:1} 62%,100% {opacity:0} }
+    @keyframes l4 { 0%,37.9% {opacity:0} 38%,61.9% {opacity:1} 62%,100% {opacity:0} }
+    @keyframes l5 { 0%,47.9% {opacity:0} 48%,61.9% {opacity:1} 62%,100% {opacity:0} }
+    .go { animation: go 6s infinite; opacity: 0; }
+    @keyframes go { 0%,61.9% {opacity:0} 62% {opacity:1} 92% {opacity:1} 100% {opacity:0} }
+    .ready { animation: ready 6s infinite; }
+    @keyframes ready { 0%,61.9% {opacity:1} 62%,100% {opacity:0} }
+
+    /* ---------- NAME REVEAL (plays once) ---------- */
+    .first { animation: slideL 1.1s cubic-bezier(.2,.9,.2,1) .2s both; }
+    .last  { animation: slideR 1.1s cubic-bezier(.2,.9,.2,1) .45s both; }
+    @keyframes slideL { from { transform: translateX(-160px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes slideR { from { transform: translateX(160px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .shine { animation: shine 5s ease-in-out 1.6s infinite; }
+    @keyframes shine { 0% { transform: translateX(-300px); } 35%,100% { transform: translateX(1300px); } }
+    .sub { animation: fade 1s ease 1s both; }
+    @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- TEAM RADIO (12s loop, 3 messages) ---------- */
+    .r1 { animation: r1 12s infinite; } .r2 { animation: r2 12s infinite; } .r3 { animation: r3 12s infinite; }
+    @keyframes r1 { 0%,30% {opacity:1} 33.3%,96.7% {opacity:0} 100% {opacity:1} }
+    @keyframes r2 { 0%,30% {opacity:0} 33.3%,63.3% {opacity:1} 66.6%,100% {opacity:0} }
+    @keyframes r3 { 0%,63.3% {opacity:0} 66.6%,96.7% {opacity:1} 100% {opacity:0} }
+    .wave rect { animation: eq .9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+    .wave rect:nth-child(2) { animation-delay: .15s } .wave rect:nth-child(3) { animation-delay: .3s }
+    .wave rect:nth-child(4) { animation-delay: .45s } .wave rect:nth-child(5) { animation-delay: .6s }
+    @keyframes eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+
+    /* ---------- TRACK + CAR ---------- */
+    .kerb { animation: kerb .45s linear infinite; }
+    @keyframes kerb { to { transform: translateX(-80px); } }
+    .dash { animation: dash .35s linear infinite; }
+    @keyframes dash { to { transform: translateX(-160px); } }
+    .s1 { animation: streak 1.1s linear infinite; }
+    .s2 { animation: streak .8s linear .3s infinite; }
+    .s3 { animation: streak 1.4s linear .6s infinite; }
+    .s4 { animation: streak .95s linear .15s infinite; }
+    .s5 { animation: streak 1.25s linear .8s infinite; }
+    @keyframes streak { from { transform: translateX(1250px); } to { transform: translateX(-450px); } }
+    .car { animation: hover 2.4s ease-in-out infinite; }
+    @keyframes hover { 0%,100% { transform: translate(720px, 332px); } 50% { transform: translate(745px, 332px); } }
+    .chassis { animation: vib .08s linear infinite; }
+    @keyframes vib { 50% { transform: translateY(.8px); } }
+    .spin { animation: spin .18s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .rain { animation: blink .5s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: .15; } }
+    .drs { animation: drs 1.6s ease-in-out infinite; }
+    @keyframes drs { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    .tick { animation: tick 1s steps(1) infinite; }
+    @keyframes tick { 50% { opacity: 0; } }
+  </style>
+
+  <!-- BACKGROUND -->
+  <rect width="1200" height="460" fill="url(#carbon)"/>
+  <rect width="1200" height="460" fill="url(#vignette)"/>
+  <rect x="0" y="0" width="1200" height="4" fill="url(#red)"/>
+
+  <!-- giant watermark number -->
+  <text x="1185" y="300" text-anchor="end" class="sans" font-size="300" font-weight="900" font-style="italic" fill="none" stroke="#ff2800" stroke-opacity="0.09" stroke-width="2">04</text>
+
+  <!-- TIMING TOWER (left) -->
+  <g transform="translate(34,28)" class="mono">
+    <rect width="190" height="112" rx="6" fill="#000" fill-opacity="0.55" stroke="#2a2a2e"/>
+    <rect width="190" height="24" rx="6" fill="#ff2800"/>
+    <rect y="18" width="190" height="6" fill="#ff2800"/>
+    <text x="12" y="17" font-size="12" font-weight="700" fill="#fff" letter-spacing="2">LAP 26 / 26</text>
+    <circle cx="174" cy="12" r="4" fill="#fff" class="tick"/>
+    <g font-size="13">
+      <text x="12" y="47" fill="#ff2800" font-weight="700">P1</text><text x="42" y="47" fill="#fff" font-weight="700">SAMANTA</text><text x="178" y="47" fill="#b06cff" text-anchor="end">FASTEST</text>
+      <text x="12" y="70" fill="#888">P2</text><text x="42" y="70" fill="#aaa">BUGS</text><text x="178" y="70" fill="#888" text-anchor="end">+12.004</text>
+      <text x="12" y="93" fill="#888">P3</text><text x="42" y="93" fill="#aaa">DEADLINES</text><text x="178" y="93" fill="#888" text-anchor="end">+1 LAP</text>
+    </g>
+  </g>
+
+  <!-- DRS / LOCATION (right) -->
+  <g transform="translate(966,28)" class="mono">
+    <rect width="200" height="34" rx="6" fill="#000" fill-opacity="0.55" stroke="#1f6f3a"/>
+    <circle cx="20" cy="17" r="6" fill="#27f26b" class="drs" filter="url(#softglow)"/>
+    <text x="36" y="22" font-size="13" font-weight="700" fill="#27f26b" letter-spacing="2">DRS ENABLED</text>
+    <rect y="44" width="200" height="34" rx="6" fill="#000" fill-opacity="0.55" stroke="#2a2a2e"/>
+    <rect x="12" y="54" width="22" height="5" fill="#ff9933"/><rect x="12" y="59" width="22" height="5" fill="#fff"/><rect x="12" y="64" width="22" height="5" fill="#138808"/>
+    <text x="44" y="66" font-size="13" font-weight="700" fill="#ddd" letter-spacing="2">KOLKATA · IND</text>
+  </g>
+
+  <!-- START LIGHT GANTRY -->
+  <g transform="translate(410,22)">
+    <rect x="-10" y="0" width="400" height="10" rx="3" fill="#1d1d22"/>
+    <g id="pods">
+      <g transform="translate(10,14)">
+        <rect width="56" height="102" rx="10" fill="#050506" stroke="#2b2b30" stroke-width="2"/>
+        <circle cx="28" cy="27" r="17" fill="#2a0606"/><circle cx="28" cy="74" r="17" fill="#2a0606"/>
+        <g class="lit l1" filter="url(#glow)"><circle cx="28" cy="27" r="17" fill="#ff1a1a"/><circle cx="28" cy="74" r="17" fill="#ff1a1a"/></g>
+      </g>
+      <g transform="translate(86,14)">
+        <rect width="56" height="102" rx="10" fill="#050506" stroke="#2b2b30" stroke-width="2"/>
+        <circle cx="28" cy="27" r="17" fill="#2a0606"/><circle cx="28" cy="74" r="17" fill="#2a0606"/>
+        <g class="lit l2" filter="url(#glow)"><circle cx="28" cy="27" r="17" fill="#ff1a1a"/><circle cx="28" cy="74" r="17" fill="#ff1a1a"/></g>
+      </g>
+      <g transform="translate(162,14)">
+        <rect width="56" height="102" rx="10" fill="#050506" stroke="#2b2b30" stroke-width="2"/>
+        <circle cx="28" cy="27" r="17" fill="#2a0606"/><circle cx="28" cy="74" r="17" fill="#2a0606"/>
+        <g class="lit l3" filter="url(#glow)"><circle cx="28" cy="27" r="17" fill="#ff1a1a"/><circle cx="28" cy="74" r="17" fill="#ff1a1a"/></g>
+      </g>
+      <g transform="translate(238,14)">
+        <rect width="56" height="102" rx="10" fill="#050506" stroke="#2b2b30" stroke-width="2"/>
+        <circle cx="28" cy="27" r="17" fill="#2a0606"/><circle cx="28" cy="74" r="17" fill="#2a0606"/>
+        <g class="lit l4" filter="url(#glow)"><circle cx="28" cy="27" r="17" fill="#ff1a1a"/><circle cx="28" cy="74" r="17" fill="#ff1a1a"/></g>
+      </g>
+      <g transform="translate(314,14)">
+        <rect width="56" height="102" rx="10" fill="#050506" stroke="#2b2b30" stroke-width="2"/>
+        <circle cx="28" cy="27" r="17" fill="#2a0606"/><circle cx="28" cy="74" r="17" fill="#2a0606"/>
+        <g class="lit l5" filter="url(#glow)"><circle cx="28" cy="27" r="17" fill="#ff1a1a"/><circle cx="28" cy="74" r="17" fill="#ff1a1a"/></g>
+      </g>
+    </g>
+  </g>
+  <text x="600" y="160" text-anchor="middle" class="mono ready" font-size="13" fill="#777" letter-spacing="6">FORMATION LAP COMPLETE · GRID IS SET</text>
+  <text x="600" y="160" text-anchor="middle" class="mono go" font-size="14" font-weight="700" fill="#27f26b" letter-spacing="6" filter="url(#softglow)">LIGHTS OUT AND AWAY WE GO!</text>
+
+  <!-- NAME -->
+  <g clip-path="url(#nameClip)">
+    <g class="sans" font-weight="900" font-style="italic" font-size="84" letter-spacing="2">
+      <text x="590" y="240" text-anchor="end" fill="#ffffff" class="first">SAMIRAN</text>
+      <text x="610" y="240" text-anchor="start" fill="url(#red)" class="last" filter="url(#softglow)">SAMANTA</text>
+    </g>
+    <g transform="skewX(-20)"><rect x="0" y="160" width="160" height="100" fill="url(#sweep)" class="shine" opacity="0.5"/></g>
+  </g>
+
+  <!-- SUBTITLE -->
+  <g class="sub">
+    <rect x="300" y="258" width="600" height="2" fill="url(#red)" opacity="0.8"/>
+    <text x="600" y="287" text-anchor="middle" class="mono" font-size="16" fill="#e6e6e6" letter-spacing="3">FULL STACK ENGINEER <tspan fill="#ff2800">//</tspan> DATA ENGINEERING <tspan fill="#ff2800">//</tspan> AI</text>
+  </g>
+
+  <!-- TEAM RADIO -->
+  <g transform="translate(330,302)" class="mono">
+    <rect width="540" height="30" rx="15" fill="#000" fill-opacity="0.6" stroke="#2a2a2e"/>
+    <g class="wave" fill="#ff2800" transform="translate(18,7)">
+      <rect x="0" y="0" width="3" height="16"/><rect x="6" y="0" width="3" height="16"/><rect x="12" y="0" width="3" height="16"/><rect x="18" y="0" width="3" height="16"/><rect x="24" y="0" width="3" height="16"/>
+    </g>
+    <text x="56" y="20" font-size="12" font-weight="700" fill="#ff2800" letter-spacing="2">RADIO</text>
+    <g font-size="13" fill="#ddd">
+      <text x="110" y="20" class="r1">"Box, box — shipping AI-powered apps to prod."</text>
+      <text x="110" y="20" class="r2">"Copy. Node.js + React, tyres are in the window."</text>
+      <text x="110" y="20" class="r3">"DSA daily. Python &amp; Java. Push push push!"</text>
+    </g>
+  </g>
+
+  <!-- TRACK -->
+  <rect x="0" y="350" width="1200" height="110" fill="url(#asphalt)"/>
+  <g class="kerb">
+    <g transform="translate(0,342)">
+      <path d="M0 0h40l-10 12H-10z M80 0h40l-10 12H70z M160 0h40l-10 12h-40z M240 0h40l-10 12h-40z M320 0h40l-10 12h-40z M400 0h40l-10 12h-40z M480 0h40l-10 12h-40z M560 0h40l-10 12h-40z M640 0h40l-10 12h-40z M720 0h40l-10 12h-40z M800 0h40l-10 12h-40z M880 0h40l-10 12h-40z M960 0h40l-10 12h-40z M1040 0h40l-10 12h-40z M1120 0h40l-10 12h-40z M1200 0h40l-10 12h-40z M1280 0h40l-10 12h-40z" fill="#e8170a"/>
+      <path d="M40 0h40l-10 12H30z M120 0h40l-10 12h-40z M200 0h40l-10 12h-40z M280 0h40l-10 12h-40z M360 0h40l-10 12h-40z M440 0h40l-10 12h-40z M520 0h40l-10 12h-40z M600 0h40l-10 12h-40z M680 0h40l-10 12h-40z M760 0h40l-10 12h-40z M840 0h40l-10 12h-40z M920 0h40l-10 12h-40z M1000 0h40l-10 12h-40z M1080 0h40l-10 12h-40z M1160 0h40l-10 12h-40z M1240 0h40l-10 12h-40z" fill="#f2f2f2"/>
+    </g>
+  </g>
+  <g class="dash" fill="#fff" fill-opacity="0.16">
+    <rect x="0" y="440" width="80" height="4"/><rect x="160" y="440" width="80" height="4"/><rect x="320" y="440" width="80" height="4"/><rect x="480" y="440" width="80" height="4"/><rect x="640" y="440" width="80" height="4"/><rect x="800" y="440" width="80" height="4"/><rect x="960" y="440" width="80" height="4"/><rect x="1120" y="440" width="80" height="4"/><rect x="1280" y="440" width="80" height="4"/>
+  </g>
+
+  <!-- SPEED STREAKS -->
+  <rect class="s1" x="0" y="372" width="320" height="2" fill="url(#streak)"/>
+  <rect class="s2" x="0" y="392" width="220" height="1.5" fill="url(#streakW)"/>
+  <rect class="s3" x="0" y="410" width="380" height="2" fill="url(#streak)"/>
+  <rect class="s4" x="0" y="425" width="180" height="1" fill="url(#streakW)"/>
+  <rect class="s5" x="0" y="364" width="260" height="1" fill="url(#streakW)"/>
+
+  <!-- CAR (side profile, facing right) -->
+  <g class="car" transform="translate(720,332)">
+    <g class="chassis">
+      <ellipse cx="180" cy="104" rx="190" ry="7" fill="#000" opacity="0.7"/>
+      <!-- motion trail -->
+      <rect x="-120" y="44" width="120" height="3" fill="url(#streak)" opacity="0.6"/>
+      <rect x="-90" y="62" width="90" height="2" fill="url(#streakW)" opacity="0.5"/>
+      <!-- rear wing -->
+      <rect x="4" y="6" width="44" height="7" rx="2" fill="#111"/>
+      <rect x="4" y="15" width="44" height="5" rx="2" fill="url(#red)"/>
+      <rect x="2" y="4" width="10" height="58" rx="2" fill="#151515"/>
+      <rect x="22" y="20" width="6" height="34" fill="#222"/>
+      <!-- body -->
+      <path d="M14 70 L18 46 L62 40 L112 22 Q124 15 138 21 L154 34 L196 36 L238 44 L306 53 L348 59 Q362 61 362 66 L356 70 Z" fill="url(#body)"/>
+      <!-- engine cover fin & stripe -->
+      <path d="M62 40 L112 22 L114 28 L70 44 Z" fill="#9a0a00"/>
+      <path d="M150 50 L350 61 L352 64 L150 56 Z" fill="#fff" opacity="0.9"/>
+      <text x="230" y="50" class="sans" font-size="13" font-weight="900" font-style="italic" fill="#fff">04</text>
+      <!-- sidepod -->
+      <path d="M108 50 L206 46 Q224 48 212 62 L108 66 Z" fill="#000" opacity="0.28"/>
+      <path d="M190 44 L206 46 L200 52 L186 50 Z" fill="#111"/>
+      <!-- airbox -->
+      <path d="M116 24 L126 19 L130 27 L120 30 Z" fill="#111"/>
+      <!-- helmet & halo -->
+      <circle cx="166" cy="30" r="10" fill="#ffd400"/>
+      <path d="M158 28 h14 v5 h-14z" fill="#111"/>
+      <path d="M142 36 Q168 14 202 38" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+      <!-- floor & front wing -->
+      <rect x="30" y="70" width="300" height="5" rx="2" fill="#0d0d0d"/>
+      <rect x="300" y="74" width="66" height="5" rx="2" fill="#111"/>
+      <rect x="300" y="68" width="66" height="4" rx="2" fill="url(#red)"/>
+      <rect x="360" y="58" width="8" height="24" rx="2" fill="#151515"/>
+      <!-- rain light -->
+      <rect x="0" y="50" width="6" height="8" rx="1" fill="#ff1a1a" class="rain" filter="url(#softglow)"/>
+      <!-- wheels -->
+      <g transform="translate(60,74)">
+        <circle r="30" fill="#0a0a0a"/><circle r="30" fill="none" stroke="#ff2800" stroke-width="2.5"/>
+        <g class="spin"><circle r="18" fill="#1b1b1b"/><path d="M-17 0H17M0-17V17M-12-12L12 12M12-12L-12 12" stroke="#555" stroke-width="3"/><circle r="5" fill="#ff2800"/></g>
+      </g>
+      <g transform="translate(296,76)">
+        <circle r="27" fill="#0a0a0a"/><circle r="27" fill="none" stroke="#ff2800" stroke-width="2.5"/>
+        <g class="spin"><circle r="16" fill="#1b1b1b"/><path d="M-15 0H15M0-15V15M-11-11L11 11M11-11L-11 11" stroke="#555" stroke-width="3"/><circle r="4.5" fill="#ff2800"/></g>
+      </g>
+    </g>
+  </g>
+
+  <!-- speedo bottom-left -->
+  <g transform="translate(36,372)" class="mono">
+    <text font-size="11" fill="#777" letter-spacing="3">SPEED TRAP</text>
+    <text y="40" class="sans" font-size="40" font-weight="900" font-style="italic" fill="#fff">342<tspan font-size="16" fill="#ff2800"> KM/H</tspan></text>
+    <text y="62" font-size="11" fill="#b06cff" letter-spacing="2">■ PURPLE SECTOR</text>
+  </g>
+
+  <rect x="0" y="456" width="1200" height="4" fill="url(#red)"/>
+</svg>

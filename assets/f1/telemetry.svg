@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-label="Driver profile: Samiran Samanta, car 04, Kolkata India, B.Tech CSE 2026, Full Stack Developer, Data Engineering learner, AI enthusiast. Live telemetry dashboard.">
+  <defs>
+    <pattern id="carbon" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#0b0b0d"/>
+      <rect width="4" height="4" fill="#101013"/>
+      <rect x="4" y="4" width="4" height="4" fill="#101013"/>
+    </pattern>
+    <pattern id="grid" width="40" height="30" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V30" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+    </pattern>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff3b1f"/><stop offset="100%" stop-color="#c40d00"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff2800" stop-opacity="0.45"/><stop offset="100%" stop-color="#ff2800" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141417"/><stop offset="100%" stop-color="#08080a"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="graphClip"><rect x="0" y="0" width="520" height="150"/></clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .mono { font-family: SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace; }
+    .k { font-size: 12px; fill: #7a7a80; letter-spacing: 2px; }
+    .v { font-size: 17px; fill: #f2f2f2; font-weight: 700; }
+    .row { animation: rowIn .6s cubic-bezier(.2,.9,.2,1) both; }
+    .row:nth-of-type(1){animation-delay:.1s}.row:nth-of-type(2){animation-delay:.2s}.row:nth-of-type(3){animation-delay:.3s}
+    .row:nth-of-type(4){animation-delay:.4s}.row:nth-of-type(5){animation-delay:.5s}.row:nth-of-type(6){animation-delay:.6s}
+    .row:nth-of-type(7){animation-delay:.7s}
+    @keyframes rowIn { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+
+    .trace { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 4s ease-in-out infinite; }
+    @keyframes draw { 0% { stroke-dashoffset: 1400; } 60%,85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1400; } }
+    .scan { animation: scan 4s linear infinite; }
+    @keyframes scan { from { transform: translateX(0); } to { transform: translateX(520px); } }
+
+    .led { opacity: .12; animation: led 2s infinite; }
+    @keyframes led { 0% { opacity: .12; } 8% { opacity: 1; } 78% { opacity: 1; } 80%,100% { opacity: .12; } }
+    .blue { animation: flash .25s steps(1) infinite; }
+    @keyframes flash { 50% { opacity: .2; } }
+
+    .g1{animation:g1 6s infinite}.g2{animation:g2 6s infinite}.g3{animation:g3 6s infinite}
+    @keyframes g1 { 0%,32% {opacity:1} 33.3%,100% {opacity:0} }
+    @keyframes g2 { 0%,32% {opacity:0} 33.3%,65% {opacity:1} 66.6%,100% {opacity:0} }
+    @keyframes g3 { 0%,65% {opacity:0} 66.6%,99% {opacity:1} 100% {opacity:0} }
+
+    .ers { animation: ers 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: left; }
+    @keyframes ers { from { transform: scaleX(.25); } to { transform: scaleX(1); } }
+    .tyre { animation: heat 3s ease-in-out infinite alternate; }
+    .tyre.b { animation-delay: .7s } .tyre.c { animation-delay: 1.4s } .tyre.d { animation-delay: 2.1s }
+    @keyframes heat { from { opacity: .55; } to { opacity: 1; } }
+    .live { animation: live 1s steps(1) infinite; }
+    @keyframes live { 50% { opacity: .2; } }
+  </style>
+
+  <rect width="1200" height="500" rx="18" fill="url(#carbon)"/>
+  <rect x="1" y="1" width="1198" height="498" rx="17" fill="none" stroke="#2a2a2e" stroke-width="2"/>
+  <path d="M18 1H420L400 8H18Z" fill="url(#red)"/>
+
+  <!-- ===================== LEFT: DRIVER LICENCE ===================== -->
+  <g transform="translate(36,40)">
+    <text class="mono" font-size="12" fill="#ff2800" letter-spacing="4">FIA SUPER LICENCE · DEV CLASS</text>
+    <text y="46" class="sans" font-size="40" font-weight="900" font-style="italic" fill="#fff">SAMIRAN</text>
+    <text y="88" class="sans" font-size="40" font-weight="900" font-style="italic" fill="url(#red)">SAMANTA</text>
+
+    <!-- car number badge -->
+    <g transform="translate(300,6)">
+      <path d="M14 0H160L146 96H0Z" fill="#ff2800"/>
+      <path d="M14 0H160L146 96H0Z" fill="none" stroke="#fff" stroke-opacity="0.25"/>
+      <text x="80" y="76" text-anchor="middle" class="sans" font-size="78" font-weight="900" font-style="italic" fill="#fff">04</text>
+    </g>
+
+    <rect y="118" width="470" height="1" fill="#2a2a2e"/>
+
+    <g class="mono" transform="translate(0,150)">
+      <g class="row"><text y="0" class="k">CALLSIGN</text><text x="170" y="0" class="v">Zephyrus</text></g>
+      <g class="row"><text y="36" class="k">BASE</text><text x="170" y="36" class="v">Kolkata, India 🇮🇳</text></g>
+      <g class="row"><text y="72" class="k">ACADEMY</text><text x="170" y="72" class="v">B.Tech CSE · Class of '26</text></g>
+      <g class="row"><text y="108" class="k">DISCIPLINE</text><text x="170" y="108" class="v">Full Stack Engineering</text></g>
+      <g class="row"><text y="144" class="k">DEVELOPMENT</text><text x="170" y="144" class="v">Data Engineering · AI</text></g>
+      <g class="row"><text y="180" class="k">POWER UNIT</text><text x="170" y="180" class="v" style="fill:#ff2800">Node.js · React · Python</text></g>
+      <g class="row"><text y="216" class="k">FUEL</text><text x="170" y="216" class="v">Chai ☕ + Clean Code</text></g>
+    </g>
+
+    <!-- signature strip -->
+    <g transform="translate(0,410)">
+      <rect width="470" height="34" rx="6" fill="#000" fill-opacity="0.5" stroke="#2a2a2e"/>
+      <text x="14" y="22" class="mono" font-size="12" fill="#888">"Turning ideas into scalable apps ⚡"</text>
+      <circle cx="450" cy="17" r="5" fill="#27f26b" class="live" filter="url(#glow)"/>
+    </g>
+  </g>
+
+  <rect x="540" y="36" width="1" height="430" fill="#2a2a2e"/>
+
+  <!-- ===================== RIGHT: TELEMETRY ===================== -->
+  <g transform="translate(580,40)">
+    <text class="mono" font-size="12" fill="#ff2800" letter-spacing="4">LIVE TELEMETRY</text>
+    <text x="580" text-anchor="end" class="mono live" font-size="12" fill="#27f26b" letter-spacing="3">● LIVE</text>
+
+    <!-- shift lights -->
+    <g transform="translate(0,20)">
+      <rect width="580" height="34" rx="17" fill="#000" stroke="#2a2a2e"/>
+      <g filter="url(#glow)">
+        <circle cx="30" cy="17" r="9" fill="#27f26b" class="led" style="animation-delay:0s"/>
+        <circle cx="66" cy="17" r="9" fill="#27f26b" class="led" style="animation-delay:.08s"/>
+        <circle cx="102" cy="17" r="9" fill="#27f26b" class="led" style="animation-delay:.16s"/>
+        <circle cx="138" cy="17" r="9" fill="#27f26b" class="led" style="animation-delay:.24s"/>
+        <circle cx="174" cy="17" r="9" fill="#27f26b" class="led" style="animation-delay:.32s"/>
+        <circle cx="210" cy="17" r="9" fill="#ff2800" class="led" style="animation-delay:.40s"/>
+        <circle cx="246" cy="17" r="9" fill="#ff2800" class="led" style="animation-delay:.48s"/>
+        <circle cx="282" cy="17" r="9" fill="#ff2800" class="led" style="animation-delay:.56s"/>
+        <circle cx="318" cy="17" r="9" fill="#ff2800" class="led" style="animation-delay:.64s"/>
+        <circle cx="354" cy="17" r="9" fill="#ff2800" class="led" style="animation-delay:.72s"/>
+        <circle cx="390" cy="17" r="9" fill="#2f7bff" class="led" style="animation-delay:.80s"/>
+        <circle cx="426" cy="17" r="9" fill="#2f7bff" class="led" style="animation-delay:.88s"/>
+        <circle cx="462" cy="17" r="9" fill="#2f7bff" class="led" style="animation-delay:.96s"/>
+        <circle cx="498" cy="17" r="9" fill="#2f7bff" class="led" style="animation-delay:1.04s"/>
+        <circle cx="534" cy="17" r="9" fill="#2f7bff" class="led" style="animation-delay:1.12s"/>
+      </g>
+    </g>
+
+    <!-- gear / speed / delta -->
+    <g transform="translate(0,72)">
+      <rect width="180" height="110" rx="10" fill="url(#panel)" stroke="#2a2a2e"/>
+      <text x="14" y="22" class="mono" font-size="11" fill="#777" letter-spacing="2">GEAR</text>
+      <g class="sans" font-size="78" font-weight="900" fill="#fff" text-anchor="middle">
+        <text x="90" y="96" class="g1">6</text><text x="90" y="96" class="g2">7</text><text x="90" y="96" class="g3" fill="#ff2800">8</text>
+      </g>
+
+      <g transform="translate(200,0)">
+        <rect width="180" height="110" rx="10" fill="url(#panel)" stroke="#2a2a2e"/>
+        <text x="14" y="22" class="mono" font-size="11" fill="#777" letter-spacing="2">KM/H</text>
+        <g class="sans" font-size="54" font-weight="900" font-style="italic" fill="#fff" text-anchor="middle">
+          <text x="90" y="86" class="g1">287</text><text x="90" y="86" class="g2">314</text><text x="90" y="86" class="g3">342</text>
+        </g>
+      </g>
+
+      <g transform="translate(400,0)">
+        <rect width="180" height="110" rx="10" fill="url(#panel)" stroke="#2a2a2e"/>
+        <text x="14" y="22" class="mono" font-size="11" fill="#777" letter-spacing="2">DELTA</text>
+        <g class="mono" font-size="30" font-weight="700" text-anchor="middle">
+          <text x="90" y="72" class="g1" fill="#27f26b">-0.214</text><text x="90" y="72" class="g2" fill="#27f26b">-0.388</text><text x="90" y="72" class="g3" fill="#b06cff">-0.512</text>
+        </g>
+        <text x="90" y="96" text-anchor="middle" class="mono" font-size="10" fill="#777" letter-spacing="2">VS. YESTERDAY</text>
+      </g>
+    </g>
+
+    <!-- speed trace graph -->
+    <g transform="translate(0,200)">
+      <rect width="580" height="170" rx="10" fill="url(#panel)" stroke="#2a2a2e"/>
+      <text x="14" y="22" class="mono" font-size="11" fill="#777" letter-spacing="2">COMMIT VELOCITY · LAP TRACE</text>
+      <g transform="translate(30,12)">
+        <rect width="520" height="150" fill="url(#grid)"/>
+        <g clip-path="url(#graphClip)">
+          <path d="M0 120 C40 120 50 40 90 40 S130 90 160 96 S200 30 240 28 S290 110 320 112 S360 52 400 46 S450 100 480 70 L520 34" fill="none" stroke="#ff2800" stroke-width="3" class="trace" filter="url(#glow)"/>
+          <path d="M0 132 C40 132 60 80 100 76 S150 120 180 118 S220 70 260 66 S300 124 340 124 S380 90 420 86 S470 110 520 80" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <rect x="0" y="0" width="2" height="150" fill="#fff" fill-opacity="0.5" class="scan"/>
+        </g>
+      </g>
+      <g class="mono" font-size="10" letter-spacing="1" transform="translate(400,22)">
+        <rect y="-7" width="14" height="3" fill="#ff2800"/><text x="20" fill="#bbb">THIS LAP</text>
+        <rect x="90" y="-7" width="14" height="3" fill="#888"/><text x="110" fill="#888">BEST</text>
+      </g>
+    </g>
+
+    <!-- tyres + ERS -->
+    <g transform="translate(0,386)" class="mono">
+      <g>
+        <rect width="136" height="58" rx="8" fill="url(#panel)" stroke="#2a2a2e"/>
+        <rect x="10" y="10" width="14" height="38" rx="4" fill="#ff2800" class="tyre"/>
+        <text x="34" y="26" font-size="10" fill="#777" letter-spacing="1">FL · FRONTEND</text><text x="34" y="44" font-size="15" fill="#fff" font-weight="700">React</text>
+      </g>
+      <g transform="translate(148,0)">
+        <rect width="136" height="58" rx="8" fill="url(#panel)" stroke="#2a2a2e"/>
+        <rect x="10" y="10" width="14" height="38" rx="4" fill="#ffd400" class="tyre b"/>
+        <text x="34" y="26" font-size="10" fill="#777" letter-spacing="1">FR · BACKEND</text><text x="34" y="44" font-size="15" fill="#fff" font-weight="700">Node.js</text>
+      </g>
+      <g transform="translate(296,0)">
+        <rect width="136" height="58" rx="8" fill="url(#panel)" stroke="#2a2a2e"/>
+        <rect x="10" y="10" width="14" height="38" rx="4" fill="#f2f2f2" class="tyre c"/>
+        <text x="34" y="26" font-size="10" fill="#777" letter-spacing="1">RL · DATA</text><text x="34" y="44" font-size="15" fill="#fff" font-weight="700">MongoDB</text>
+      </g>
+      <g transform="translate(444,0)">
+        <rect width="136" height="58" rx="8" fill="url(#panel)" stroke="#2a2a2e"/>
+        <rect x="10" y="10" width="14" height="38" rx="4" fill="#27f26b" class="tyre d"/>
+        <text x="34" y="26" font-size="10" fill="#777" letter-spacing="1">RR · AI / ML</text><text x="34" y="44" font-size="15" fill="#fff" font-weight="700">Python</text>
+      </g>
+    </g>
+  </g>
+</svg>
