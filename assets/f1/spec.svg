@@ -1,0 +1,388 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="Technical specification of car 04, mapping each component to a technology: rear wing Docker and AWS, power unit Node.js, Express and NestJS, airbox Python, FastAPI and ML, cockpit Samiran, diffuser Git and CI/CD, floor MongoDB, MySQL and Redis, tyres TypeScript, front wing React and Tailwind.">
+  <defs>
+    <linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff6a4d"/>
+      <stop offset="22%" stop-color="#f21a00"/>
+      <stop offset="60%" stop-color="#c90800"/>
+      <stop offset="100%" stop-color="#6e0300"/>
+    </linearGradient>
+    <linearGradient id="cBodyDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9c0600"/>
+      <stop offset="100%" stop-color="#3d0200"/>
+    </linearGradient>
+    <linearGradient id="cCarbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34343a"/>
+      <stop offset="45%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#060607"/>
+    </linearGradient>
+    <linearGradient id="cSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cSheenH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="cTyre" cx="50%" cy="45%" r="55%">
+      <stop offset="70%" stop-color="#1c1c1f"/>
+      <stop offset="92%" stop-color="#2a2a2e"/>
+      <stop offset="100%" stop-color="#0b0b0c"/>
+    </radialGradient>
+    <radialGradient id="cRim" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#5c5c63"/>
+      <stop offset="55%" stop-color="#2a2a2f"/>
+      <stop offset="100%" stop-color="#0e0e10"/>
+    </radialGradient>
+    <radialGradient id="cHelmet" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#fff6b0"/>
+      <stop offset="45%" stop-color="#ffd400"/>
+      <stop offset="100%" stop-color="#b38f00"/>
+    </radialGradient>
+    <radialGradient id="cExhaust" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff2c0"/>
+      <stop offset="40%" stop-color="#ff8a00"/>
+      <stop offset="100%" stop-color="#ff2800" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cShadow" x="-10%" y="-200%" width="120%" height="500%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="cGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <pattern id="bp" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#5b7bb5" stroke-opacity=".08"/></pattern>
+    <pattern id="bp5" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#5b7bb5" stroke-opacity=".14"/></pattern>
+    <radialGradient id="spot" cx="50%" cy="52%" r="55%"><stop offset="0%" stop-color="#ff2800" stop-opacity=".16"/><stop offset="100%" stop-color="#ff2800" stop-opacity="0"/></radialGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff2800" stop-opacity="0"/><stop offset="85%" stop-color="#ff2800" stop-opacity=".18"/><stop offset="100%" stop-color="#ffffff" stop-opacity=".7"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff3b1f"/><stop offset="100%" stop-color="#c40d00"/></linearGradient>
+    <clipPath id="frame"><rect x="1" y="1" width="1198" height="598" rx="17"/></clipPath>
+  </defs>
+  <style>
+    .cw { animation: cwspin .16s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes cwspin { to { transform: rotate(360deg); } }
+    .crl { animation: crl .5s steps(1) infinite; }
+    @keyframes crl { 50% { opacity: .15; } }
+    .cex { animation: cex .12s ease-in-out infinite alternate; }
+    @keyframes cex { from { opacity: .35; } to { opacity: .9; } }
+
+    .ld { stroke-dasharray: 600; stroke-dashoffset: 600; animation: ld 1s ease-out forwards; }
+    @keyframes ld { to { stroke-dashoffset: 0; } }
+    .lb { animation: lb .6s cubic-bezier(.2,.9,.2,1) both; }
+    @keyframes lb { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .ring { transform-box: fill-box; transform-origin: center; animation: ring 2.4s ease-out infinite; }
+    @keyframes ring { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+    .sc { animation: sc 5s linear infinite; }
+    @keyframes sc { 0% { transform: translateX(-200px); } 100% { transform: translateX(1300px); } }
+    .cr { animation: cr .9s cubic-bezier(.2,.9,.2,1) .1s both; }
+    @keyframes cr { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+    .dm { animation: lb .8s ease 2.4s both; }
+    .bl { animation: bl 1s steps(1) infinite; }
+    @keyframes bl { 50% { opacity: 0; } }
+  </style>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="600" fill="#07090d"/>
+    <rect width="1200" height="600" fill="url(#bp)"/>
+    <rect width="1200" height="600" fill="url(#bp5)"/>
+    <ellipse cx="600" cy="320" rx="560" ry="200" fill="url(#spot)"/>
+    <rect x="0" y="0" width="200" height="600" fill="url(#scan)" class="sc"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="598" rx="17" fill="none" stroke="#232733" stroke-width="2"/>
+  <path d="M18 1H460L440 8H18Z" fill="url(#red)"/>
+
+  <!-- title block -->
+  <text x="40" y="48" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="900" font-style="italic" fill="#fff">SF-04 <tspan fill="#ff2800">TECHNICAL SPECIFICATION</tspan></text>
+  <text x="1160" y="36" text-anchor="end" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#8a93a6" letter-spacing="2">DRAWING NO. SS-2026-04</text>
+  <text x="1160" y="52" text-anchor="end" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#8a93a6" letter-spacing="2">SHEET 1/1 · SCALE 1:20 · <tspan fill="#27f26b" class="bl">●</tspan> APPROVED</text>
+
+  <!-- car -->
+  <g class="cr">
+    <g transform="translate(150,186) scale(0.9)">
+  <g>
+    <!-- ground shadow -->
+    <ellipse cx="500" cy="240" rx="480" ry="9" fill="#000" opacity=".85" filter="url(#cShadow)"/>
+    <rect x="40" y="236" width="900" height="5" rx="2.5" fill="#000" opacity=".6"/>
+
+    <!-- far-side wheels (depth) -->
+    
+    <g transform="translate(166,170)" opacity=".55">
+      <circle r="62" fill="url(#cTyre)"/>
+      <circle r="60.5" fill="none" stroke="#000" stroke-width="3"/>
+      <g class="cw">
+        <circle r="51.5" fill="none" stroke="#2c2c30" stroke-width="12.4"/>
+        <circle r="49.6" fill="none" stroke="#ff2800" stroke-width="2.8" stroke-dasharray="55.8 21.7"/>
+        <circle r="54.6" fill="none" stroke="#e6e6e6" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="15.5 86.8"/>
+        <circle r="39.7" fill="url(#cRim)" stroke="#0a0a0b" stroke-width="2"/>
+        <circle r="38.1" fill="none" stroke="#ff2800" stroke-opacity=".7" stroke-width="1.5"/>
+        <path d="M0 -36.5 Q7.1 -17.9 0 0" fill="none" stroke="#6a6a72" stroke-width="3.1" stroke-linecap="round" transform="rotate(0)"/><path d="M0 -36.5 Q7.1 -17.9 0 0" fill="none" stroke="#6a6a72" stroke-width="3.1" stroke-linecap="round" transform="rotate(72)"/><path d="M0 -36.5 Q7.1 -17.9 0 0" fill="none" stroke="#6a6a72" stroke-width="3.1" stroke-linecap="round" transform="rotate(144)"/><path d="M0 -36.5 Q7.1 -17.9 0 0" fill="none" stroke="#6a6a72" stroke-width="3.1" stroke-linecap="round" transform="rotate(216)"/><path d="M0 -36.5 Q7.1 -17.9 0 0" fill="none" stroke="#6a6a72" stroke-width="3.1" stroke-linecap="round" transform="rotate(288)"/>
+        <circle r="8.7" fill="#111" stroke="#777" stroke-width="1.5"/>
+        <circle r="4.0" fill="#ff2800"/>
+      </g>
+      <ellipse cx="-18.6" cy="-26.0" rx="27.9" ry="9.9" fill="#fff" opacity=".07" transform="rotate(-25)"/>
+    </g>
+    
+    <g transform="translate(806,172)" opacity=".55">
+      <circle r="60" fill="url(#cTyre)"/>
+      <circle r="58.5" fill="none" stroke="#000" stroke-width="3"/>
+      <g class="cw">
+        <circle r="49.8" fill="none" stroke="#2c2c30" stroke-width="12.0"/>
+        <circle r="48.0" fill="none" stroke="#ff2800" stroke-width="2.7" stroke-dasharray="54.0 21.0"/>
+        <circle r="52.8" fill="none" stroke="#e6e6e6" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="15.0 84.0"/>
+        <circle r="38.4" fill="url(#cRim)" stroke="#0a0a0b" stroke-width="2"/>
+        <circle r="36.9" fill="none" stroke="#ff2800" stroke-opacity=".7" stroke-width="1.5"/>
+        <path d="M0 -35.3 Q6.9 -17.3 0 0" fill="none" stroke="#6a6a72" stroke-width="3.0" stroke-linecap="round" transform="rotate(0)"/><path d="M0 -35.3 Q6.9 -17.3 0 0" fill="none" stroke="#6a6a72" stroke-width="3.0" stroke-linecap="round" transform="rotate(72)"/><path d="M0 -35.3 Q6.9 -17.3 0 0" fill="none" stroke="#6a6a72" stroke-width="3.0" stroke-linecap="round" transform="rotate(144)"/><path d="M0 -35.3 Q6.9 -17.3 0 0" fill="none" stroke="#6a6a72" stroke-width="3.0" stroke-linecap="round" transform="rotate(216)"/><path d="M0 -35.3 Q6.9 -17.3 0 0" fill="none" stroke="#6a6a72" stroke-width="3.0" stroke-linecap="round" transform="rotate(288)"/>
+        <circle r="8.4" fill="#111" stroke="#777" stroke-width="1.5"/>
+        <circle r="3.8" fill="#ff2800"/>
+      </g>
+      <ellipse cx="-18.0" cy="-25.2" rx="27.0" ry="9.6" fill="#fff" opacity=".07" transform="rotate(-25)"/>
+    </g>
+
+    <!-- ===== REAR WING ASSEMBLY ===== -->
+    <path d="M150 150 C 135 120, 112 104, 96 94 L 104 90 C 122 100, 146 118, 162 146 Z" fill="#141416"/>
+    <path d="M38 172 Q 88 166 132 172 L 132 180 Q 88 176 40 182 Z" fill="url(#cCarbon)"/>
+    <path d="M28 232 L 132 232 L 132 198 Q 86 200 46 214 Q 32 220 28 232 Z" fill="url(#cCarbon)"/>
+    <g stroke="#3a3a40" stroke-width="2">
+      <path d="M58 230 L 62 210"/><path d="M82 230 L 86 205"/><path d="M106 230 L 108 201"/>
+    </g>
+    <!-- endplate -->
+    <path d="M14 76 Q 14 62 30 62 L 116 58 Q 132 58 132 74 L 128 148 Q 126 162 110 162 L 42 162 Q 22 162 18 146 Z" fill="url(#cCarbon)"/>
+    <path d="M14 76 Q 14 62 30 62 L 116 58 Q 132 58 132 74 L 131 86 L 15 92 Z" fill="url(#cBody)"/>
+    <path d="M18 98 Q 70 90 130 94" fill="none" stroke="#ff2800" stroke-width="2.5"/>
+    <path d="M18 106 Q 70 99 130 103" fill="none" stroke="#000" stroke-width="3"/>
+    <path d="M22 66 L 120 61" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>
+    <text x="72" y="134" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="900" font-style="italic" fill="#fff" fill-opacity=".9">04</text>
+    <rect x="22" y="186" width="10" height="16" rx="2" fill="#ff1a1a" filter="url(#cGlow)" class="crl"/>
+
+
+    <!-- ===== FLOOR ===== -->
+    <path d="M118 236 L 880 236 L 880 229 Q 700 226 520 222 L 230 220 Q 160 222 118 230 Z" fill="#0a0a0b"/>
+    <path d="M230 222 L 860 228" stroke="#ff2800" stroke-opacity=".6" stroke-width="1.5"/>
+
+    <!-- ===== MAIN BODY ===== -->
+    <path d="M104 160 L 136 150
+             C 230 138, 340 116, 446 94
+             L 474 80 Q 484 72 500 72 L 522 74
+             L 532 106 L 552 117 L 614 122
+             C 656 124, 694 132, 724 144
+             C 806 168, 900 194, 966 202
+             Q 984 205 984 212 L 962 216
+             C 880 214, 790 206, 724 200
+             L 650 202 L 612 210
+             C 520 214, 420 218, 330 220
+             L 232 214 Q 170 200 132 194 L 104 180 Z" fill="url(#cBody)"/>
+
+    <!-- nose carbon underside + chin -->
+    <path d="M724 200 C 790 206, 880 214, 962 216 L 984 212 Q 960 222 900 222 C 820 220, 760 214, 724 208 Z" fill="url(#cCarbon)"/>
+
+    <!-- sidepod: downwash ramp, inlet, undercut -->
+    <path d="M612 150 Q 618 146 626 148 L 626 178 Q 618 182 610 180 Z" fill="#050505"/>
+    <path d="M612 150 C 540 152, 440 168, 330 196 L 322 206 C 430 190, 540 172, 612 164 Z" fill="url(#cBodyDark)" opacity=".75"/>
+    <path d="M626 180 C 560 186, 460 204, 360 214 L 600 212 Q 626 206 626 180 Z" fill="#100100"/>
+    <path d="M626 180 C 560 186, 460 204, 360 214" fill="none" stroke="#ff5a3c" stroke-opacity=".5" stroke-width="1.5"/>
+
+    <!-- engine cover cooling louvres -->
+    <g stroke="#5a0300" stroke-width="2.5" stroke-linecap="round">
+      <path d="M380 124 l 14 -4"/><path d="M402 120 l 14 -4"/><path d="M424 115 l 14 -4"/>
+    </g>
+
+    <!-- shark fin -->
+    <path d="M470 80 L 236 120 L 168 140 L 190 142 L 300 124 L 472 96 Z" fill="url(#cBody)" opacity=".92"/>
+    <path d="M470 80 L 236 120 L 168 140" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"/>
+    <text x="330" y="121" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="900" font-style="italic" fill="#fff" transform="rotate(-9 330 121)">04</text>
+
+    <!-- livery: white pinstripe + accents -->
+    <path d="M966 206 C 900 198, 806 174, 724 152 C 690 142, 650 140, 612 142 C 540 146, 420 160, 300 176" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M300 176 C 260 184, 200 186, 140 176" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    <path d="M700 150 C 760 166, 820 180, 880 190 L 880 196 C 820 188, 760 174, 700 158 Z" fill="#ffd400"/>
+    <text x="520" y="178" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="900" font-style="italic" fill="#fff" letter-spacing="2" transform="rotate(-6 520 178)">ZEPHYRUS</text>
+    <text x="800" y="186" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="900" font-style="italic" fill="#fff" transform="rotate(11 800 186)">04</text>
+
+    <!-- sheen on top surfaces -->
+    <path d="M140 148 C 230 136, 340 114, 446 92 L 474 78 Q 484 71 500 71 L 520 73" fill="none" stroke="url(#cSheenH)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M614 121 C 656 123, 694 131, 724 143 C 806 167, 900 193, 966 201" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- airbox intake + roll hoop + T-cam -->
+    <path d="M506 78 L 522 75 L 530 102 L 514 98 Z" fill="#050505"/>
+    <rect x="482" y="64" width="26" height="7" rx="2" fill="#111"/>
+    <rect x="486" y="65" width="9" height="5" rx="1" fill="#ffd400"/>
+
+    <!-- cockpit opening, driver -->
+    <path d="M540 118 Q 580 108 640 124 L 612 126 Z" fill="#050505"/>
+    <g>
+      <circle cx="574" cy="106" r="21" fill="url(#cHelmet)"/>
+      <path d="M556 98 Q 574 90 594 98 L 594 108 Q 574 104 556 110 Z" fill="#0b0b0d"/>
+      <path d="M560 99 Q 574 94 590 99" stroke="#6ad2ff" stroke-opacity=".55" stroke-width="2" fill="none"/>
+      <path d="M554 114 Q 574 124 594 112" stroke="#ff2800" stroke-width="4" fill="none"/>
+      <circle cx="568" cy="98" r="5" fill="#fff" opacity=".35"/>
+    </g>
+
+    <!-- halo -->
+    <path d="M652 130 L 638 98 Q 596 80 528 98" fill="none" stroke="#101012" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M650 126 L 637 99 Q 596 83 530 100" fill="none" stroke="#5a5a62" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- mirror -->
+    <path d="M648 128 L 660 116" stroke="#111" stroke-width="3"/>
+    <path d="M652 108 L 684 110 Q 690 111 688 118 L 656 120 Q 650 119 652 108 Z" fill="url(#cBody)" stroke="#111" stroke-width="1"/>
+
+    <!-- exhaust heat -->
+    <ellipse cx="108" cy="154" rx="16" ry="7" fill="url(#cExhaust)" class="cex"/>
+
+    <!-- driver name -->
+    <text x="660" y="160" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#fff" fill-opacity=".85" letter-spacing="2" transform="rotate(8 660 160)">SAMANTA</text>
+
+    <!-- ===== REAR SUSPENSION + WHEEL ===== -->
+    <g stroke="#1e1e22" stroke-width="5" stroke-linecap="round">
+      <path d="M150 168 L 250 150"/><path d="M150 186 L 255 196"/>
+    </g>
+    
+    <g transform="translate(150,176)">
+      <circle r="64" fill="url(#cTyre)"/>
+      <circle r="62.5" fill="none" stroke="#000" stroke-width="3"/>
+      <g class="cw">
+        <circle r="53.1" fill="none" stroke="#2c2c30" stroke-width="12.8"/>
+        <circle r="51.2" fill="none" stroke="#ff2800" stroke-width="2.9" stroke-dasharray="57.6 22.4"/>
+        <circle r="56.3" fill="none" stroke="#e6e6e6" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="16.0 89.6"/>
+        <circle r="41.0" fill="url(#cRim)" stroke="#0a0a0b" stroke-width="2"/>
+        <circle r="39.3" fill="none" stroke="#ff2800" stroke-opacity=".7" stroke-width="1.5"/>
+        <path d="M0 -37.7 Q7.4 -18.4 0 0" fill="none" stroke="#6a6a72" stroke-width="3.2" stroke-linecap="round" transform="rotate(0)"/><path d="M0 -37.7 Q7.4 -18.4 0 0" fill="none" stroke="#6a6a72" stroke-width="3.2" stroke-linecap="round" transform="rotate(72)"/><path d="M0 -37.7 Q7.4 -18.4 0 0" fill="none" stroke="#6a6a72" stroke-width="3.2" stroke-linecap="round" transform="rotate(144)"/><path d="M0 -37.7 Q7.4 -18.4 0 0" fill="none" stroke="#6a6a72" stroke-width="3.2" stroke-linecap="round" transform="rotate(216)"/><path d="M0 -37.7 Q7.4 -18.4 0 0" fill="none" stroke="#6a6a72" stroke-width="3.2" stroke-linecap="round" transform="rotate(288)"/>
+        <circle r="9.0" fill="#111" stroke="#777" stroke-width="1.5"/>
+        <circle r="4.1" fill="#ff2800"/>
+      </g>
+      <ellipse cx="-19.2" cy="-26.9" rx="28.8" ry="10.2" fill="#fff" opacity=".07" transform="rotate(-25)"/>
+    </g>
+    <path d="M104 128 Q 150 112 196 128 L 194 134 Q 150 122 106 134 Z" fill="url(#cCarbon)"/>
+
+    <!-- ===== FRONT SUSPENSION + WHEEL ===== -->
+    <g stroke="#1e1e22" stroke-width="4.5" stroke-linecap="round">
+      <path d="M720 160 L 790 168"/><path d="M724 192 L 790 186"/><path d="M712 176 L 792 178"/>
+    </g>
+    
+    <g transform="translate(790,178)">
+      <circle r="62" fill="url(#cTyre)"/>
+      <circle r="60.5" fill="none" stroke="#000" stroke-width="3"/>
+      <g class="cw">
+        <circle r="51.5" fill="none" stroke="#2c2c30" stroke-width="12.4"/>
+        <circle r="49.6" fill="none" stroke="#ff2800" stroke-width="2.8" stroke-dasharray="55.8 21.7"/>
+        <circle r="54.6" fill="none" stroke="#e6e6e6" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="15.5 86.8"/>
+        <circle r="39.7" fill="url(#cRim)" stroke="#0a0a0b" stroke-width="2"/>
+        <circle r="38.1" fill="none" stroke="#ff2800" stroke-opacity=".7" stroke-width="1.5"/>
+        <path d="M0 -36.5 Q7.1 -17.9 0 0" fill="none" stroke="#6a6a72" stroke-width="3.1" stroke-linecap="round" transform="rotate(0)"/><path d="M0 -36.5 Q7.1 -17.9 0 0" fill="none" stroke="#6a6a72" stroke-width="3.1" stroke-linecap="round" transform="rotate(72)"/><path d="M0 -36.5 Q7.1 -17.9 0 0" fill="none" stroke="#6a6a72" stroke-width="3.1" stroke-linecap="round" transform="rotate(144)"/><path d="M0 -36.5 Q7.1 -17.9 0 0" fill="none" stroke="#6a6a72" stroke-width="3.1" stroke-linecap="round" transform="rotate(216)"/><path d="M0 -36.5 Q7.1 -17.9 0 0" fill="none" stroke="#6a6a72" stroke-width="3.1" stroke-linecap="round" transform="rotate(288)"/>
+        <circle r="8.7" fill="#111" stroke="#777" stroke-width="1.5"/>
+        <circle r="4.0" fill="#ff2800"/>
+      </g>
+      <ellipse cx="-18.6" cy="-26.0" rx="27.9" ry="9.9" fill="#fff" opacity=".07" transform="rotate(-25)"/>
+    </g>
+    <path d="M748 140 Q 790 130 832 140 L 830 146 Q 790 138 750 146 Z" fill="url(#cCarbon)"/>
+
+    <!-- ===== FRONT WING ===== -->
+    <path d="M862 232 Q 930 230 1000 232 L 1000 238 L 862 238 Z" fill="#0d0d0e"/>
+    <path d="M870 226 Q 930 220 996 222 L 996 227 Q 930 226 872 231 Z" fill="url(#cBody)"/>
+    <path d="M884 219 Q 930 210 990 212 L 990 217 Q 932 216 886 224 Z" fill="#141416"/>
+    <path d="M898 212 Q 936 202 984 202 L 984 207 Q 938 208 900 217 Z" fill="url(#cBody)"/>
+    <path d="M912 205 Q 942 196 976 194 L 977 198 Q 944 201 914 209 Z" fill="#ffffff"/>
+    <path d="M958 186 Q 1000 188 1002 196 L 1002 238 L 984 238 Q 970 214 958 186 Z" fill="url(#cCarbon)"/>
+    <path d="M962 190 Q 996 192 998 200" fill="none" stroke="#ff2800" stroke-width="2.5"/>
+  </g>
+</g>
+  </g>
+
+  
+  <g font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#8a93a6" letter-spacing="2" class="dm">
+    <path d="M285.0 409.20000000000005 v12 M861.0 409.20000000000005 v12 M285.0 415.20000000000005 H861.0" stroke="#8a93a6" stroke-width="1"/>
+    <rect x="495.0" y="407.20000000000005" width="156" height="16" fill="#07090d"/>
+    <text x="573.0" y="419.20000000000005" text-anchor="middle">WHEELBASE 3,600 MM</text>
+  </g>
+  
+  <g>
+    <path d="M213.0 250.8 L213.0 156.0 L170.0 156.0 L170.0 142.0" fill="none" stroke="#ff2800" stroke-width="1.5" stroke-opacity=".85" class="ld" style="animation-delay:0.40s"/>
+    <circle cx="213.0" cy="250.8" r="9" fill="none" stroke="#ff2800" stroke-width="1.5" class="ring" style="animation-delay:0.0s"/>
+    <circle cx="213.0" cy="250.8" r="3.5" fill="#fff"/>
+    <g class="lb" style="animation-delay:0.75s">
+      <rect x="40" y="78" width="260" height="64" rx="8" fill="#0a0c10" fill-opacity=".92" stroke="#2b2f38"/>
+      <rect x="40" y="78" width="4" height="64" rx="2" fill="#ff2800"/>
+      <text x="58" y="102" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#ff2800" letter-spacing="2">01 · REAR WING · DRS</text>
+      <text x="58" y="126" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#f2f2f2">Docker · AWS deploys</text>
+    </g>
+  </g>
+  <g>
+    <path d="M483.0 297.6 L483.0 174.0 L455.0 174.0 L455.0 142.0" fill="none" stroke="#ff2800" stroke-width="1.5" stroke-opacity=".85" class="ld" style="animation-delay:0.62s"/>
+    <circle cx="483.0" cy="297.6" r="9" fill="none" stroke="#ff2800" stroke-width="1.5" class="ring" style="animation-delay:0.3s"/>
+    <circle cx="483.0" cy="297.6" r="3.5" fill="#fff"/>
+    <g class="lb" style="animation-delay:0.97s">
+      <rect x="325" y="78" width="260" height="64" rx="8" fill="#0a0c10" fill-opacity=".92" stroke="#2b2f38"/>
+      <rect x="325" y="78" width="4" height="64" rx="2" fill="#ff2800"/>
+      <text x="343" y="102" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#ff2800" letter-spacing="2">02 · POWER UNIT</text>
+      <text x="343" y="126" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#f2f2f2">Node.js · Express · NestJS</text>
+    </g>
+  </g>
+  <g>
+    <path d="M610.8 258.0 L610.8 156.0 L740.0 156.0 L740.0 142.0" fill="none" stroke="#ff2800" stroke-width="1.5" stroke-opacity=".85" class="ld" style="animation-delay:0.84s"/>
+    <circle cx="610.8" cy="258.0" r="9" fill="none" stroke="#ff2800" stroke-width="1.5" class="ring" style="animation-delay:0.6s"/>
+    <circle cx="610.8" cy="258.0" r="3.5" fill="#fff"/>
+    <g class="lb" style="animation-delay:1.19s">
+      <rect x="610" y="78" width="260" height="64" rx="8" fill="#0a0c10" fill-opacity=".92" stroke="#2b2f38"/>
+      <rect x="610" y="78" width="4" height="64" rx="2" fill="#ff2800"/>
+      <text x="628" y="102" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#ff2800" letter-spacing="2">03 · AIRBOX · INTAKE</text>
+      <text x="628" y="126" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#f2f2f2">Python · FastAPI · ML</text>
+    </g>
+  </g>
+  <g>
+    <path d="M666.6 279.6 L666.6 174.0 L1025.0 174.0 L1025.0 142.0" fill="none" stroke="#ff2800" stroke-width="1.5" stroke-opacity=".85" class="ld" style="animation-delay:1.06s"/>
+    <circle cx="666.6" cy="279.6" r="9" fill="none" stroke="#ff2800" stroke-width="1.5" class="ring" style="animation-delay:0.9s"/>
+    <circle cx="666.6" cy="279.6" r="3.5" fill="#fff"/>
+    <g class="lb" style="animation-delay:1.41s">
+      <rect x="895" y="78" width="260" height="64" rx="8" fill="#0a0c10" fill-opacity=".92" stroke="#2b2f38"/>
+      <rect x="895" y="78" width="4" height="64" rx="2" fill="#ff2800"/>
+      <text x="913" y="102" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#ff2800" letter-spacing="2">04 · COCKPIT</text>
+      <text x="913" y="126" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#f2f2f2">Driver: Samiran #04</text>
+    </g>
+  </g>
+  <g>
+    <path d="M225.6 385.8 L225.6 456.0 L170.0 456.0 L170.0 470.0" fill="none" stroke="#ff2800" stroke-width="1.5" stroke-opacity=".85" class="ld" style="animation-delay:1.28s"/>
+    <circle cx="225.6" cy="385.8" r="9" fill="none" stroke="#ff2800" stroke-width="1.5" class="ring" style="animation-delay:1.2s"/>
+    <circle cx="225.6" cy="385.8" r="3.5" fill="#fff"/>
+    <g class="lb" style="animation-delay:1.63s">
+      <rect x="40" y="470" width="260" height="64" rx="8" fill="#0a0c10" fill-opacity=".92" stroke="#2b2f38"/>
+      <rect x="40" y="470" width="4" height="64" rx="2" fill="#ff2800"/>
+      <text x="58" y="494" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#ff2800" letter-spacing="2">05 · DIFFUSER</text>
+      <text x="58" y="518" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#f2f2f2">Git · GitHub · CI/CD</text>
+    </g>
+  </g>
+  <g>
+    <path d="M573.0 393.0 L573.0 438.0 L455.0 438.0 L455.0 470.0" fill="none" stroke="#ff2800" stroke-width="1.5" stroke-opacity=".85" class="ld" style="animation-delay:1.50s"/>
+    <circle cx="573.0" cy="393.0" r="9" fill="none" stroke="#ff2800" stroke-width="1.5" class="ring" style="animation-delay:1.5s"/>
+    <circle cx="573.0" cy="393.0" r="3.5" fill="#fff"/>
+    <g class="lb" style="animation-delay:1.85s">
+      <rect x="325" y="470" width="260" height="64" rx="8" fill="#0a0c10" fill-opacity=".92" stroke="#2b2f38"/>
+      <rect x="325" y="470" width="4" height="64" rx="2" fill="#ff2800"/>
+      <text x="343" y="494" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#ff2800" letter-spacing="2">06 · FLOOR · GROUND EFFECT</text>
+      <text x="343" y="518" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#f2f2f2">MongoDB · MySQL · Redis</text>
+    </g>
+  </g>
+  <g>
+    <path d="M861.0 366.0 L861.0 456.0 L740.0 456.0 L740.0 470.0" fill="none" stroke="#ff2800" stroke-width="1.5" stroke-opacity=".85" class="ld" style="animation-delay:1.72s"/>
+    <circle cx="861.0" cy="366.0" r="9" fill="none" stroke="#ff2800" stroke-width="1.5" class="ring" style="animation-delay:1.8s"/>
+    <circle cx="861.0" cy="366.0" r="3.5" fill="#fff"/>
+    <g class="lb" style="animation-delay:2.07s">
+      <rect x="610" y="470" width="260" height="64" rx="8" fill="#0a0c10" fill-opacity=".92" stroke="#2b2f38"/>
+      <rect x="610" y="470" width="4" height="64" rx="2" fill="#ff2800"/>
+      <text x="628" y="494" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#ff2800" letter-spacing="2">07 · TYRES · COMPOUND</text>
+      <text x="628" y="518" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#f2f2f2">TypeScript, strict mode</text>
+    </g>
+  </g>
+  <g>
+    <path d="M1014.0 378.6 L1014.0 438.0 L1025.0 438.0 L1025.0 470.0" fill="none" stroke="#ff2800" stroke-width="1.5" stroke-opacity=".85" class="ld" style="animation-delay:1.94s"/>
+    <circle cx="1014.0" cy="378.6" r="9" fill="none" stroke="#ff2800" stroke-width="1.5" class="ring" style="animation-delay:2.1s"/>
+    <circle cx="1014.0" cy="378.6" r="3.5" fill="#fff"/>
+    <g class="lb" style="animation-delay:2.29s">
+      <rect x="895" y="470" width="260" height="64" rx="8" fill="#0a0c10" fill-opacity=".92" stroke="#2b2f38"/>
+      <rect x="895" y="470" width="4" height="64" rx="2" fill="#ff2800"/>
+      <text x="913" y="494" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#ff2800" letter-spacing="2">08 · FRONT WING · AERO</text>
+      <text x="913" y="518" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#f2f2f2">React · Tailwind · HTML/CSS</text>
+    </g>
+  </g>
+
+  <text x="600" y="584" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#5d6677" letter-spacing="3">EVERY COMPONENT ENGINEERED FOR PERFORMANCE · ZERO DRAG · ZERO TECH DEBT</text>
+</svg>
