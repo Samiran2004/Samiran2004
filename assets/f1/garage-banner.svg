@@ -27,9 +27,9 @@
   </g>
   <text x="140" y="56" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="34" font-weight="900" font-style="italic" fill="#fff">ENTER THE <tspan fill="#ff2800">3D GARAGE</tspan></text>
   <text x="142" y="88" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#a9a9b0" letter-spacing="3">360° WEBGL · 6 CAMERAS · NIGHT RACE · PHOTO MODE</text>
-  <g class="go" transform="translate(930,38)">
+  <g transform="translate(930,38)"><g class="go">
     <path d="M14 0H236L222 56H0Z" fill="url(#red)" filter="url(#glow)"/>
     <text x="118" y="36" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="900" font-style="italic" fill="#fff" letter-spacing="1">▶ LIGHTS OUT</text>
-  </g>
+  </g></g>
   <text x="1045" y="114" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#ff2800" letter-spacing="3" class="pl">CLICK TO DRIVE IN</text>
 </svg>

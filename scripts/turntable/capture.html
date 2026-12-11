@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>turntable capture</title>
+<style>
+  body { margin: 0; background: #111; color: #ddd; font: 13px/1.4 monospace; }
+  #viewer { width: 1200px; height: 600px; border: 0; display: block; }
+  #out { width: 1200px; height: 600px; display: block; }
+  #log { padding: 8px; }
+</style>
+</head>
+<body>
+<!--
+  Renders a 360° turntable of the CC BY 4.0 model "2026 Ferrari SF-26" by Dave Love SketchFab.
+  Usage: python3 scripts/turntable/server.py <out_dir>, open http://127.0.0.1:8766/capture.html, then
+  python3 scripts/turntable/mux_webp.py <out_dir> assets/f1/sf26-turntable.webp 60
+  Params: n (frames), el (elevation deg), k (distance factor), dy (vertical offset px), test=1 (one frame)
+-->
+<iframe id="viewer" allow="autoplay; fullscreen"></iframe>
+<canvas id="out" width="1200" height="600"></canvas>
+<div id="log">booting…</div>
+<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+<script>
+(async () => {
+  const UID = "e5ca6cecdc42449283f4bed27360f2a7";
+  const P = new URLSearchParams(location.search);
+  const N = +(P.get("n") || 72), EL = +(P.get("el") || 14), K = +(P.get("k") || 1.22);
+  const DY = +(P.get("dy") || 64), TEST = P.get("test") === "1", START = +(P.get("az") || 35.5);
+  const W = 1200, H = 600, FRONT_AZ = -90;
+  const log = (m) => { document.getElementById("log").textContent = m; document.title = m; };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const out = document.getElementById("out"), ctx = out.getContext("2d");
+
+  const api = await new Promise((res, rej) => {
+    new Sketchfab("1.12.1", document.getElementById("viewer")).init(UID, {
+      autostart: 1, preload: 1, camera: 0, transparent: 1, dnt: 1, ui_controls: 0, ui_infos: 0,
+      ui_stop: 0, ui_loading: 0, ui_hint: 0, ui_help: 0, ui_settings: 0, ui_inspector: 0, ui_annotations: 0,
+      success(a) { a.start(); a.addEventListener("viewerready", () => res(a)); }, error: rej,
+    });
+  });
+  await new Promise((r) => api.setBackground({ transparent: true }, () => r()));
+  await new Promise((r) => api.setPostProcessing({ enable: false }, () => r()));
+  log("viewer ready, letting textures stream…");
+  await sleep(+(P.get("warm") || 8000));
+
+  const cam = await new Promise((r) => api.getCameraLookAt((e, c) => r(c)));
+  const T = cam.target, R = Math.hypot(...cam.position.map((v, i) => v - T[i]));
+  const orbit = (azDeg) => {
+    const a = ((FRONT_AZ + azDeg) * Math.PI) / 180, e = (EL * Math.PI) / 180, r = R * K;
+    return [T[0] + r * Math.cos(e) * Math.cos(a), T[1] + r * Math.cos(e) * Math.sin(a), T[2] + r * Math.sin(e)];
+  };
+  // native-size screenshot, normalised to W x H (fixed-size screenshots are unreliable across DPR changes)
+  const shot = () => new Promise((r) => api.getScreenShot("image/png", (e, d) => {
+    const im = new Image();
+    im.onload = () => {
+      const c = Object.assign(document.createElement("canvas"), { width: W, height: H });
+      c.getContext("2d").drawImage(im, 0, 0, W, H);
+      (window.__sizes = window.__sizes || []).push(im.naturalWidth + "x" + im.naturalHeight);
+      r(c);
+    };
+    im.src = d;
+  }));
+
+  // ---------- compositing ----------
+  const off = Object.assign(document.createElement("canvas"), { width: W, height: H });
+  const octx = off.getContext("2d");
+  const FLOOR_Y = 300, PCX = 600, PRX = 470, PRY = Math.round(PRX * Math.sin((EL * Math.PI) / 180));
+  let PCY = 440;
+
+  function backdrop(phase) {
+    ctx.fillStyle = "#060608"; ctx.fillRect(0, 0, W, H);
+    let g = ctx.createRadialGradient(600, 360, 20, 600, 360, 620);
+    g.addColorStop(0, "rgba(255,40,0,.26)"); g.addColorStop(.55, "rgba(120,10,0,.08)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // overhead spotlight cone
+    g = ctx.createLinearGradient(0, 0, 0, 480);
+    g.addColorStop(0, "rgba(255,255,255,.10)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(470, 0); ctx.lineTo(730, 0); ctx.lineTo(1040, 480); ctx.lineTo(160, 480); ctx.closePath(); ctx.fill();
+    // perspective floor grid
+    ctx.save(); ctx.lineWidth = 1;
+    for (let i = 1; i <= 14; i++) {
+      const t = i / 14, y = FLOOR_Y + (H - FLOOR_Y) * t * t;
+      ctx.strokeStyle = `rgba(255,60,30,${0.05 + 0.13 * t})`;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    for (let i = -16; i <= 16; i++) {
+      const xb = 600 + i * 95;
+      g = ctx.createLinearGradient(0, FLOOR_Y, 0, H);
+      g.addColorStop(0, "rgba(255,60,30,0)"); g.addColorStop(1, "rgba(255,60,30,.16)");
+      ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(600 + i * 8, FLOOR_Y); ctx.lineTo(xb, H); ctx.stroke();
+    }
+    ctx.restore();
+    // turntable platform
+    g = ctx.createRadialGradient(PCX, PCY, 10, PCX, PCY, PRX);
+    g.addColorStop(0, "#1b1b20"); g.addColorStop(.8, "#0d0d10"); g.addColorStop(1, "#08080a");
+    ctx.save(); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(PCX, PCY, PRX, PRY, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowColor = "#ff2800"; ctx.shadowBlur = 18; ctx.strokeStyle = "rgba(255,40,0,.85)"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(PCX, PCY, PRX, PRY, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    // platform edge band
+    ctx.save(); ctx.fillStyle = "#050506"; ctx.beginPath();
+    ctx.ellipse(PCX, PCY + 10, PRX, PRY, 0, 0, Math.PI); ctx.ellipse(PCX, PCY, PRX, PRY, 0, Math.PI, 0, true); ctx.fill();
+    ctx.strokeStyle = "rgba(255,40,0,.35)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(PCX, PCY + 10, PRX, PRY, 0, 0, Math.PI); ctx.stroke(); ctx.restore();
+    // rotating tick marks (rotate with the car so the loop is seamless)
+    for (let t = 0; t < 72; t++) {
+      const a = (t * 5 * Math.PI) / 180 + phase;
+      const x = PCX + Math.cos(a) * (PRX - 26), y = PCY + Math.sin(a) * (PRY - 8);
+      const front = Math.sin(a) > 0;
+      ctx.fillStyle = t % 6 === 0 ? (front ? "rgba(255,255,255,.75)" : "rgba(255,255,255,.25)") : (front ? "rgba(255,60,30,.6)" : "rgba(255,60,30,.2)");
+      const s = t % 6 === 0 ? 3.2 : 1.8;
+      ctx.beginPath(); ctx.ellipse(x, y, s * 1.6, s * 0.6, 0, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function bottomRow(im) {
+    octx.clearRect(0, 0, W, H); octx.drawImage(im, 0, 0);
+    const d = octx.getImageData(0, 0, W, H).data;
+    for (let y = H - 1; y > 0; y--) for (let x = 0; x < W; x += 3) if (d[(y * W + x) * 4 + 3] > 40) return y;
+    return H - 1;
+  }
+
+  function hud(i, deg) {
+    ctx.save();
+    // corner brackets
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 2;
+    for (const [x, y, sx, sy] of [[24, 24, 1, 1], [W - 24, 24, -1, 1], [24, H - 24, 1, -1], [W - 24, H - 24, -1, -1]]) {
+      ctx.beginPath(); ctx.moveTo(x, y + sy * 26); ctx.lineTo(x, y); ctx.lineTo(x + sx * 26, y); ctx.stroke();
+    }
+    ctx.fillStyle = "#ff2800"; ctx.fillRect(0, 0, W, 4);
+    // title
+    ctx.font = "italic 900 34px 'Helvetica Neue', Arial, sans-serif"; ctx.fillStyle = "#fff"; ctx.fillText("SF-26", 50, 70);
+    const w1 = ctx.measureText("SF-26 ").width;
+    ctx.fillStyle = "#ff2800"; ctx.fillText("360° GARAGE", 50 + w1, 70);
+    ctx.font = "600 12px Menlo, Consolas, monospace"; ctx.fillStyle = "#9a9aa0";
+    ctx.fillText("S A M I R A N   S A M A N T A   ·   # 0 4   ·   P I T   W A L L", 52, 94);
+    // readouts
+    ctx.textAlign = "right"; ctx.font = "700 12px Menlo, Consolas, monospace";
+    ctx.fillStyle = i % 10 < 6 ? "#27f26b" : "rgba(39,242,107,.35)"; ctx.fillText("● LIVE RENDER", W - 50, 60);
+    ctx.fillStyle = "#fff"; ctx.font = "700 26px Menlo, Consolas, monospace"; ctx.fillText(String(Math.round(deg) % 360).padStart(3, "0") + "°", W - 50, 92);
+    ctx.font = "600 10px Menlo, Consolas, monospace"; ctx.fillStyle = "#9a9aa0"; ctx.fillText("ROTATION", W - 50, 108);
+    // rotation progress arc
+    ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W - 160, 82, 16, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "#ff2800"; ctx.beginPath(); ctx.arc(W - 160, 82, 16, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * i) / N); ctx.stroke();
+    // CTA
+    ctx.textAlign = "center";
+    const cx = W - 190, cy = H - 44;
+    ctx.fillStyle = "#ff2800"; ctx.beginPath(); ctx.moveTo(cx - 140, cy - 20); ctx.lineTo(cx + 150, cy - 20); ctx.lineTo(cx + 140, cy + 20); ctx.lineTo(cx - 150, cy + 20); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "italic 900 17px 'Helvetica Neue', Arial, sans-serif"; ctx.fillText("▶  ENTER THE 3D GARAGE", cx, cy + 6);
+    // credit
+    ctx.textAlign = "left"; ctx.font = "500 11px Menlo, Consolas, monospace"; ctx.fillStyle = "rgba(255,255,255,.55)";
+    ctx.fillText("Model: “2026 Ferrari SF-26” by Dave Love SketchFab · CC BY 4.0", 50, H - 40);
+    ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillText("Fan-made render · not affiliated with Ferrari or Formula 1", 50, H - 24);
+    // sweep
+    const sx = (i / N) * (W + 400) - 200, g = ctx.createLinearGradient(sx - 120, 0, sx + 120, 0);
+    g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.5, "rgba(255,255,255,.035)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g; ctx.fillRect(sx - 120, 0, 240, H);
+    ctx.restore();
+  }
+
+  function compose(im, i, deg, base) {
+    const dy = DY;                               // camera always looks at the model centre
+    backdrop((i / N) * Math.PI * 2);
+    // contact shadow
+    ctx.save(); ctx.filter = "blur(14px)"; ctx.fillStyle = "rgba(0,0,0,.85)";
+    ctx.beginPath(); ctx.ellipse(PCX, PCY, 330, PRY * 0.42, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    // reflection
+    octx.clearRect(0, 0, W, H); octx.save(); octx.translate(0, 2 * (base + dy)); octx.scale(1, -1); octx.drawImage(im, 0, dy); octx.restore();
+    octx.globalCompositeOperation = "destination-in";
+    const g = octx.createLinearGradient(0, base + dy, 0, base + dy + 120);
+    g.addColorStop(0, "rgba(0,0,0,.30)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    octx.fillStyle = g; octx.fillRect(0, 0, W, H); octx.globalCompositeOperation = "source-over";
+    ctx.drawImage(off, 0, 0);
+    // car
+    ctx.drawImage(im, 0, dy);
+    hud(i, deg);
+  }
+
+  const post = (i) => new Promise((r) => out.toBlob(async (b) => { await fetch(`/frame/${i}`, { method: "POST", body: b }); r(b.size); }, "image/webp", +(P.get("q") || 0.82)));
+
+  // move the camera and wait until the viewer reports it is really there
+  const getCam = () => new Promise((r) => api.getCameraLookAt((e, c) => r(c)));
+  async function goTo(pos) {
+    const SETTLE = +(P.get("settle") || 350);
+    for (let tries = 0; tries < 6; tries++) {
+      await new Promise((r) => {
+        let done = false; const fin = () => { if (!done) { done = true; r(); } };
+        api.setCameraLookAtEndAnimationCallback(fin);
+        api.setCameraLookAt(pos, T, 0.35);
+        setTimeout(fin, 1500);
+      });
+      await sleep(SETTLE);
+      const a = await getCam();
+      if (Math.hypot(...a.position.map((v, i) => v - pos[i])) < 2e-3) return;
+    }
+    console.warn("camera did not settle", pos);
+  }
+  api.setUserInteraction(false);
+
+  // baseline from a side-on frame so every frame shares one ground line
+  await goTo(orbit(90.5)); await shot();
+  const probe = await shot();
+  const base = bottomRow(probe);
+  PCY = base + DY;                               // side-on contact patch = platform centre line
+  octx.clearRect(0, 0, W, H); octx.drawImage(probe, 0, 0);
+  { const d = octx.getImageData(0, 0, W, H).data; let z = 0, mid = 0, full = 0;
+    for (let j = 3; j < d.length; j += 4) d[j] < 10 ? z++ : d[j] > 245 ? full++ : mid++;
+    window.__alphaCorner = { corner: d[(5 * W + 5) * 4 + 3], z, mid, full }; }
+
+  const count = TEST ? 1 : N;
+  let bytes = 0;
+  for (let i = 0; i < count; i++) {
+    const deg = START + (i * 360) / N;
+    await goTo(orbit(deg));
+    await shot();                                // discard: flushes any stale frame
+    const im = await shot();
+    compose(im, i, deg - START, base);
+    bytes += await post(i);
+    log(`frame ${i + 1}/${count} · ${(bytes / 1e6).toFixed(2)} MB`);
+  }
+  window.__done = { frames: count, bytes, base, alphaCorner: window.__alphaCorner };
+  log(`DONE ${count} frames · ${(bytes / 1e6).toFixed(2)} MB`);
+})();
+</script>
+</body>
+</html>
