@@ -16,7 +16,7 @@ query($login: String!) {
   user(login: $login) {
     createdAt
     followers { totalCount }
-    recent: repositories(first: 6, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC,
+    recent: repositories(first: 7, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC,
                          orderBy: {field: PUSHED_AT, direction: DESC}) {
       nodes { name pushedAt stargazerCount description primaryLanguage { name color } }
     }
@@ -324,7 +324,7 @@ if __name__ == "__main__":
     cards = {
         "f1-season-stats.svg": render(summarize(raw)),
         "f1-career.svg": render_career(raw.get("seasons", [])),
-        "f1-live-timing.svg": render_timing(raw.get("recent", {}).get("nodes", [])),
+        "f1-live-timing.svg": render_timing([r for r in raw.get("recent", {}).get("nodes", []) if r["name"].lower() != login.lower()]),
     }
     for name, svg in cards.items():
         open(os.path.join(out_dir, name), "w").write(svg)
