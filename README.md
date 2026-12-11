@@ -89,16 +89,11 @@ const driver = {
 <img src="./assets/f1/sector4.svg" width="100%" alt="Sector 04 — Race telemetry: GitHub analytics"/>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Samiran2004&show_icons=true&include_all_commits=true&count_private=true&rank_icon=github&bg_color=0b0b0d&title_color=ff2800&text_color=e6e6e6&icon_color=ff2800&ring_color=ff2800&hide_border=true&custom_title=Championship%20Points" width="49%" alt="GitHub stats"/>
-  <img src="https://streak-stats.demolab.com?user=Samiran2004&background=0B0B0D&ring=FF2800&fire=FF2800&currStreakNum=FFFFFF&currStreakLabel=FF2800&sideNums=FFFFFF&sideLabels=A9A9B0&dates=777777&stroke=2A2A2E&hide_border=true" width="49%" alt="Contribution streak"/>
+  <img src="https://raw.githubusercontent.com/Samiran2004/Samiran2004/output/f1-season-stats.svg" width="100%" alt="Season standings: contributions, commits, pull requests, streak, stars, daily lap chart and top languages"/>
 </p>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Samiran2004&bg_color=0b0b0d&color=e6e6e6&line=ff2800&point=ffffff&area=true&area_color=ff2800&title_color=ff2800&hide_border=true&custom_title=Lap%20Chart%20%E2%80%94%20Contribution%20Activity" width="100%" alt="Contribution activity graph"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=Samiran2004&layout=compact&langs_count=8&bg_color=0b0b0d&title_color=ff2800&text_color=e6e6e6&hide_border=true&custom_title=Engine%20Components" width="49%" alt="Top languages"/>
+  <img src="https://streak-stats.demolab.com?user=Samiran2004&background=0B0B0D&ring=FF2800&fire=FF2800&currStreakNum=FFFFFF&currStreakLabel=FF2800&sideNums=FFFFFF&sideLabels=A9A9B0&dates=777777&stroke=2A2A2E&hide_border=true" width="60%" alt="Contribution streak"/>
 </p>
 
 <p align="center">

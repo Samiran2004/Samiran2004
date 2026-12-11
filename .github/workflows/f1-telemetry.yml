@@ -1,4 +1,4 @@
-name: 🏎️ F1 Contribution Circuit
+name: 🏎️ F1 Telemetry (stats + contribution circuit)
 
 on:
   schedule:
@@ -15,6 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate season standings card
+        run: python3 scripts/gen_stats.py "${{ github.repository_owner }}" dist/f1-season-stats.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Generate contribution circuit
         uses: Platane/snk@v3
         with:
