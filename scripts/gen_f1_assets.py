@@ -18,13 +18,13 @@ GLOW = '''<filter id="glow" x="-30%" y="-60%" width="160%" height="220%"><feGaus
 
 # ------------------------------------------------------------------ sector headers
 SECTORS = [
-    ("01", "LIGHTS OUT", "ABOUT THE DRIVER", "1:12.004"),
-    ("02", "THE GARAGE", "TECH STACK + CAR SETUP", "1:11.872"),
-    ("03", "RACE ENTRIES", "FEATURED BUILDS", "1:11.640"),
+    ("01", "THE DRIVER", "ABOUT ME", "1:12.004"),
+    ("02", "THE CAR", "3D GARAGE + TECH STACK", "1:11.872"),
+    ("03", "RACE ENTRIES", "FEATURED BUILDS + LIVE TIMING", "1:11.640"),
     ("04", "RACE TELEMETRY", "GITHUB ANALYTICS", "1:11.533"),
     ("05", "QUALIFYING", "COMPETITIVE PROGRAMMING", "1:11.309"),
     ("06", "PODIUM", "ACHIEVEMENTS + COMMUNITY", "1:11.218"),
-    ("07", "TEAM RADIO", "CONNECT WITH ME", "1:10.999"),
+    ("07", "TEAM RADIO", "LET'S CONNECT", "1:10.999"),
 ]
 
 def sector(num, title, sub, lap):

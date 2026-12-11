@@ -17,8 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate season standings card
-        run: python3 scripts/gen_stats.py "${{ github.repository_owner }}" dist/f1-season-stats.svg
+      - name: Generate telemetry cards (season, career, live timing)
+        run: python3 scripts/gen_stats.py "${{ github.repository_owner }}" dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

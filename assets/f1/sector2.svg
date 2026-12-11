@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="96" viewBox="0 0 1200 96" role="img" aria-label="Sector 02: The Garage — Tech Stack + Car Setup">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="96" viewBox="0 0 1200 96" role="img" aria-label="Sector 02: The Car — 3D Garage + Tech Stack">
   <defs>
     <pattern id="carbon" width="8" height="8" patternUnits="userSpaceOnUse">
       <rect width="8" height="8" fill="#0b0b0d"/><rect width="4" height="4" fill="#111114"/><rect x="4" y="4" width="4" height="4" fill="#111114"/>
@@ -26,10 +26,10 @@
   <text x="34" y="26" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#fff" fill-opacity=".8" letter-spacing="3">SECTOR</text>
   <text x="34" y="78" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="50" font-weight="900" font-style="italic" fill="#fff">02</text>
   <g class="in">
-    <text x="196" y="56" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="38" font-weight="900" font-style="italic" fill="#fff" letter-spacing="1">THE GARAGE</text>
+    <text x="196" y="56" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="38" font-weight="900" font-style="italic" fill="#fff" letter-spacing="1">THE CAR</text>
   </g>
   <g class="in2">
-    <text x="198" y="76" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#9a9aa0" letter-spacing="4">TECH STACK + CAR SETUP</text>
+    <text x="198" y="76" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#9a9aa0" letter-spacing="4">3D GARAGE + TECH STACK</text>
   </g>
   <g transform="translate(880,26)" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace">
     <text x="0" y="0" font-size="10" fill="#777" letter-spacing="2">MINI SECTORS</text>

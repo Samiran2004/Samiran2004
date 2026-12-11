@@ -1,8 +1,9 @@
-"""Render an F1 'season standings' SVG from live GitHub data.
+"""Render F1-themed SVG cards from live GitHub data.
 
+Writes f1-season-stats.svg, f1-career.svg and f1-live-timing.svg into <out_dir>.
 Runs in GitHub Actions with GITHUB_TOKEN; stdlib only.
-    python scripts/gen_stats.py <user> <out.svg>             # live
-    python scripts/gen_stats.py <user> <out.svg> data.json   # from a fixture
+    python scripts/gen_stats.py <user> <out_dir>             # live
+    python scripts/gen_stats.py <user> <out_dir> data.json   # from a fixture
 """
 import json, os, sys, datetime, urllib.request
 from xml.sax.saxutils import escape as esc
@@ -13,7 +14,12 @@ MONO = "SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace"
 QUERY = """
 query($login: String!) {
   user(login: $login) {
+    createdAt
     followers { totalCount }
+    recent: repositories(first: 6, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC,
+                         orderBy: {field: PUSHED_AT, direction: DESC}) {
+      nodes { name pushedAt stargazerCount description primaryLanguage { name color } }
+    }
     pullRequests { totalCount }
     issues { totalCount }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
@@ -37,17 +43,35 @@ query($login: String!) {
 }"""
 
 
-def fetch(login):
-    token = os.environ["GITHUB_TOKEN"]
+def gql(query, variables):
     req = urllib.request.Request(
         "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": {"login": login}}).encode(),
-        headers={"Authorization": f"bearer {token}", "Content-Type": "application/json"},
+        data=json.dumps({"query": query, "variables": variables}).encode(),
+        headers={"Authorization": f"bearer {os.environ['GITHUB_TOKEN']}", "Content-Type": "application/json"},
     )
     data = json.load(urllib.request.urlopen(req, timeout=60))
     if "errors" in data:
         raise SystemExit(f"GraphQL errors: {data['errors']}")
     return data["data"]["user"]
+
+
+def fetch(login):
+    u = gql(QUERY, {"login": login})
+    first, now = int(u["createdAt"][:4]), datetime.date.today().year
+    parts = [
+        f'y{y}: contributionsCollection(from: "{y}-01-01T00:00:00Z", to: "{y}-12-31T23:59:59Z") '
+        "{ totalCommitContributions totalPullRequestContributions restrictedContributionsCount "
+        "contributionCalendar { totalContributions } }"
+        for y in range(first, now + 1)
+    ]
+    years = gql("query($login: String!) { user(login: $login) { " + " ".join(parts) + " } }", {"login": login})
+    u["seasons"] = [
+        {"year": y, "total": years[f"y{y}"]["contributionCalendar"]["totalContributions"],
+         "commits": years[f"y{y}"]["totalCommitContributions"] + years[f"y{y}"]["restrictedContributionsCount"],
+         "prs": years[f"y{y}"]["totalPullRequestContributions"]}
+        for y in range(first, now + 1)
+    ]
+    return u
 
 
 def summarize(u):
@@ -167,7 +191,7 @@ def render(s):
   <path d="M18 1H420L400 8H18Z" fill="url(#red)"/>
   <text x="30" y="46" font-family="{SANS}" font-size="24" font-weight="900" font-style="italic" fill="#fff">SEASON STANDINGS</text>
   <text x="300" y="46" font-family="{MONO}" font-size="12" fill="#ff2800" letter-spacing="3">LIVE FROM THE GITHUB API</text>
-  <circle cx="1060" cy="41" r="4" fill="#27f26b" class="live"/>
+  <circle cx="998" cy="42" r="4" fill="#27f26b" class="live"/>
   <text x="1170" y="46" text-anchor="end" font-family="{MONO}" font-size="11" fill="#777" letter-spacing="1">UPDATED {today}</text>
 
   {"".join(t_svg)}
@@ -196,9 +220,112 @@ def render(s):
 '''
 
 
+HEAD = f"""
+    <pattern id="carbon" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#0b0b0d"/><rect width="4" height="4" fill="#101013"/><rect x="4" y="4" width="4" height="4" fill="#101013"/></pattern>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff3b1f"/><stop offset="100%" stop-color="#c40d00"/></linearGradient>
+    <linearGradient id="redV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff5a3c"/><stop offset="100%" stop-color="#8a0a00"/></linearGradient>
+    <linearGradient id="purpV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4a6ff"/><stop offset="100%" stop-color="#6a2fb0"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#141417"/><stop offset="100%" stop-color="#08080a"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>"""
+
+
+def frame(w, h, title, tag, body, css=""):
+    today = datetime.date.today().isoformat()
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title.title())}">
+  <defs>{HEAD}</defs>
+  <style>
+    .live {{ animation: lv 1s steps(1) infinite; }} @keyframes lv {{ 50% {{ opacity: .25; }} }}
+    .up {{ animation: up .7s cubic-bezier(.2,.9,.2,1) both; }} @keyframes up {{ from {{ opacity: 0; transform: translateY(12px); }} }}
+    {css}
+  </style>
+  <rect width="{w}" height="{h}" rx="18" fill="url(#carbon)"/>
+  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="17" fill="none" stroke="#2a2a2e" stroke-width="2"/>
+  <path d="M18 1H420L400 8H18Z" fill="url(#red)"/>
+  <text x="30" y="46" font-family="{SANS}" font-size="24" font-weight="900" font-style="italic" fill="#fff">{esc(title)}</text>
+  <text x="{w-30}" y="34" text-anchor="end" font-family="{MONO}" font-size="11" fill="#ff2800" letter-spacing="3">{esc(tag)}</text>
+  <circle cx="{w-182}" cy="47" r="4" fill="#27f26b" class="live"/>
+  <text x="{w-30}" y="51" text-anchor="end" font-family="{MONO}" font-size="10" fill="#777" letter-spacing="1">UPDATED {today}</text>
+  {body}
+</svg>
+"""
+
+
+def render_career(seasons):
+    now = datetime.date.today().year
+    n = len(seasons)
+    best = max(seasons, key=lambda s: s["total"]) if seasons else None
+    mx = max([s["total"] for s in seasons] + [1])
+    colw = min(220, (1140 - 20 * (n - 1)) / max(n, 1))
+    x0 = (1200 - (colw * n + 20 * (n - 1))) / 2
+    cols = []
+    for i, s in enumerate(seasons):
+        x = x0 + i * (colw + 20)
+        h = max(6, 126 * s["total"] / mx)
+        is_best, is_now = s is best, s["year"] == now
+        fill = "url(#purpV)" if is_best else "url(#redV)"
+        badge = ("FASTEST SEASON" if is_best else "IN PROGRESS" if is_now else ("ROOKIE SEASON" if i == 0 else f"SEASON {i+1}"))
+        bcol = "#b06cff" if is_best else "#27f26b" if is_now else "#777"
+        cols.append(f'''
+  <g class="up" style="animation-delay:{i*0.12:.2f}s">
+    <rect x="{x:.1f}" y="76" width="{colw:.1f}" height="246" rx="10" fill="url(#panel)" stroke="{'#6a2fb0' if is_best else '#2a2a2e'}"/>
+    <text x="{x+16:.1f}" y="100" font-family="{MONO}" font-size="10" fill="{bcol}" letter-spacing="2">{badge}</text>
+    <text x="{x+16:.1f}" y="134" font-family="{SANS}" font-size="30" font-weight="900" font-style="italic" fill="#fff">{s["year"]}</text>
+    <rect x="{x+16:.1f}" y="{300-h:.1f}" width="{colw-32:.1f}" height="{h:.1f}" rx="4" fill="{fill}" class="bar" style="animation-delay:{0.3+i*0.12:.2f}s"{' filter="url(#glow)"' if is_best else ''}/>
+    <text x="{x+colw-16:.1f}" y="134" text-anchor="end" font-family="{SANS}" font-size="26" font-weight="900" font-style="italic" fill="{'#d4a6ff' if is_best else '#ff2800'}">{s["total"]:,}</text>
+    <text x="{x+colw-16:.1f}" y="150" text-anchor="end" font-family="{MONO}" font-size="10" fill="#9a9aa0">contributions</text>
+    <text x="{x+16:.1f}" y="316" font-family="{MONO}" font-size="10" fill="#9a9aa0">{s["commits"]:,} commits · {s["prs"]:,} PRs</text>
+  </g>''')
+    total = sum(s["total"] for s in seasons)
+    body = "".join(cols) + f'''
+  <text x="600" y="350" text-anchor="middle" font-family="{MONO}" font-size="11" fill="#777" letter-spacing="3">{n} SEASONS · {total:,} CAREER CONTRIBUTIONS · STILL PUSHING</text>'''
+    css = ".bar { transform-box: fill-box; transform-origin: bottom; animation: g 1.2s cubic-bezier(.2,.9,.2,1) both; } @keyframes g { from { transform: scaleY(0); } }"
+    return frame(1200, 370, "CHAMPIONSHIP HISTORY", "SEASON BY SEASON", body, css)
+
+
+def ago(iso):
+    d = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    s = int(d.total_seconds())
+    for unit, sec in (("d", 86400), ("h", 3600), ("m", 60)):
+        if s >= sec:
+            return f"{s // sec}{unit} ago"
+    return "just now"
+
+
+def render_timing(repos):
+    rows = []
+    for i, r in enumerate(repos[:6]):
+        y = 92 + i * 44
+        lang = r.get("primaryLanguage") or {"name": "—", "color": "#777"}
+        desc = (r.get("description") or "").strip()
+        desc = (desc[:58] + "…") if len(desc) > 59 else desc
+        sect = ["#b06cff", "#27f26b", "#27f26b"] if i == 0 else ["#27f26b", "#ffd400", "#27f26b"] if i < 3 else ["#ffd400", "#ffd400", "#27f26b"]
+        rows.append(f'''
+  <g class="up" style="animation-delay:{i*0.1:.2f}s" transform="translate(30,{y})">
+    <rect width="1140" height="38" rx="6" fill="{'#1a0a08' if i == 0 else '#0e0e11'}" stroke="{'#5a1a10' if i == 0 else '#1f1f24'}"/>
+    <text x="22" y="25" text-anchor="middle" font-family="{SANS}" font-size="17" font-weight="900" font-style="italic" fill="{'#ff2800' if i == 0 else '#fff'}">{i+1}</text>
+    <rect x="44" y="8" width="4" height="22" rx="2" fill="{lang['color'] or '#777'}"/>
+    <text x="60" y="25" font-family="{SANS}" font-size="16" font-weight="800" fill="#fff">{esc(r["name"])}</text>
+    <text x="360" y="24" font-family="{MONO}" font-size="12" fill="{'#8b8b93' if desc else '#4a4a52'}">{esc(desc) if desc else 'no briefing filed'}</text>
+    <text x="820" y="24" font-family="{MONO}" font-size="12" fill="#cfcfd4">{esc(lang['name'])}</text>
+    <g transform="translate(930,15)"><rect width="34" height="7" rx="2" fill="{sect[0]}"/><rect x="38" width="34" height="7" rx="2" fill="{sect[1]}"/><rect x="76" width="34" height="7" rx="2" fill="{sect[2]}"/></g>
+    <text x="1124" y="24" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="700" fill="{'#b06cff' if i == 0 else '#e6e6e6'}">{ago(r["pushedAt"])}</text>
+  </g>''')
+    head = f'''
+  <g font-family="{MONO}" font-size="10" fill="#777" letter-spacing="2" transform="translate(30,80)">
+    <text x="10">POS</text><text x="60">REPOSITORY</text><text x="360">BRIEFING</text><text x="820">COMPOUND</text><text x="930">SECTORS</text><text x="1124" text-anchor="end">LAST LAP</text>
+  </g>'''
+    return frame(1200, 92 + 6 * 44 + 24, "LIVE TIMING", "LATEST LAPS · MOST RECENT PUSHES", head + "".join(rows))
+
+
 if __name__ == "__main__":
-    login, out = sys.argv[1], sys.argv[2]
+    login, out_dir = sys.argv[1], sys.argv[2]
     raw = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else fetch(login)
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    open(out, "w").write(render(summarize(raw)))
-    print("wrote", out)
+    os.makedirs(out_dir, exist_ok=True)
+    cards = {
+        "f1-season-stats.svg": render(summarize(raw)),
+        "f1-career.svg": render_career(raw.get("seasons", [])),
+        "f1-live-timing.svg": render_timing(raw.get("recent", {}).get("nodes", [])),
+    }
+    for name, svg in cards.items():
+        open(os.path.join(out_dir, name), "w").write(svg)
+        print("wrote", os.path.join(out_dir, name))
