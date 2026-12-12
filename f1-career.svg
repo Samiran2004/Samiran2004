@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-label="Championship History">
+  <defs>
+    <pattern id="carbon" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#0b0b0d"/><rect width="4" height="4" fill="#101013"/><rect x="4" y="4" width="4" height="4" fill="#101013"/></pattern>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff3b1f"/><stop offset="100%" stop-color="#c40d00"/></linearGradient>
+    <linearGradient id="redV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff5a3c"/><stop offset="100%" stop-color="#8a0a00"/></linearGradient>
+    <linearGradient id="purpV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4a6ff"/><stop offset="100%" stop-color="#6a2fb0"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#141417"/><stop offset="100%" stop-color="#08080a"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <style>
+    .live { animation: lv 1s steps(1) infinite; } @keyframes lv { 50% { opacity: .25; } }
+    .up { animation: up .7s cubic-bezier(.2,.9,.2,1) both; } @keyframes up { from { opacity: 0; transform: translateY(12px); } }
+    .bar { transform-box: fill-box; transform-origin: bottom; animation: g 1.2s cubic-bezier(.2,.9,.2,1) both; } @keyframes g { from { transform: scaleY(0); } }
+  </style>
+  <rect width="1200" height="370" rx="18" fill="url(#carbon)"/>
+  <rect x="1" y="1" width="1198" height="368" rx="17" fill="none" stroke="#2a2a2e" stroke-width="2"/>
+  <path d="M18 1H420L400 8H18Z" fill="url(#red)"/>
+  <text x="30" y="46" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="900" font-style="italic" fill="#fff">CHAMPIONSHIP HISTORY</text>
+  <text x="1170" y="34" text-anchor="end" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#ff2800" letter-spacing="3">SEASON BY SEASON</text>
+  <circle cx="1018" cy="47" r="4" fill="#27f26b" class="live"/>
+  <text x="1170" y="51" text-anchor="end" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#777" letter-spacing="1">UPDATED 2026-12-12</text>
+  
+  <g class="up" style="animation-delay:0.00s">
+    <rect x="130.0" y="76" width="220.0" height="246" rx="10" fill="url(#panel)" stroke="#2a2a2e"/>
+    <text x="146.0" y="100" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#777" letter-spacing="2">ROOKIE SEASON</text>
+    <text x="146.0" y="134" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="900" font-style="italic" fill="#fff">2023</text>
+    <rect x="146.0" y="294.0" width="188.0" height="6.0" rx="4" fill="url(#redV)" class="bar" style="animation-delay:0.30s"/>
+    <text x="334.0" y="134" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="900" font-style="italic" fill="#ff2800">103</text>
+    <text x="334.0" y="150" text-anchor="end" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#9a9aa0">contributions</text>
+    <text x="146.0" y="316" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#9a9aa0">91 commits · 0 PRs</text>
+  </g>
+  <g class="up" style="animation-delay:0.12s">
+    <rect x="370.0" y="76" width="220.0" height="246" rx="10" fill="url(#panel)" stroke="#2a2a2e"/>
+    <text x="386.0" y="100" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#777" letter-spacing="2">SEASON 2</text>
+    <text x="386.0" y="134" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="900" font-style="italic" fill="#fff">2024</text>
+    <rect x="386.0" y="282.9" width="188.0" height="17.1" rx="4" fill="url(#redV)" class="bar" style="animation-delay:0.42s"/>
+    <text x="574.0" y="134" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="900" font-style="italic" fill="#ff2800">515</text>
+    <text x="574.0" y="150" text-anchor="end" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#9a9aa0">contributions</text>
+    <text x="386.0" y="316" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#9a9aa0">485 commits · 6 PRs</text>
+  </g>
+  <g class="up" style="animation-delay:0.24s">
+    <rect x="610.0" y="76" width="220.0" height="246" rx="10" fill="url(#panel)" stroke="#2a2a2e"/>
+    <text x="626.0" y="100" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#777" letter-spacing="2">SEASON 3</text>
+    <text x="626.0" y="134" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="900" font-style="italic" fill="#fff">2025</text>
+    <rect x="626.0" y="237.3" width="188.0" height="62.7" rx="4" fill="url(#redV)" class="bar" style="animation-delay:0.54s"/>
+    <text x="814.0" y="134" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="900" font-style="italic" fill="#ff2800">1,886</text>
+    <text x="814.0" y="150" text-anchor="end" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#9a9aa0">contributions</text>
+    <text x="626.0" y="316" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#9a9aa0">1,507 commits · 339 PRs</text>
+  </g>
+  <g class="up" style="animation-delay:0.36s">
+    <rect x="850.0" y="76" width="220.0" height="246" rx="10" fill="url(#panel)" stroke="#6a2fb0"/>
+    <text x="866.0" y="100" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#b06cff" letter-spacing="2">FASTEST SEASON</text>
+    <text x="866.0" y="134" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="900" font-style="italic" fill="#fff">2026</text>
+    <rect x="866.0" y="174.0" width="188.0" height="126.0" rx="4" fill="url(#purpV)" class="bar" style="animation-delay:0.66s" filter="url(#glow)"/>
+    <text x="1054.0" y="134" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="900" font-style="italic" fill="#d4a6ff">3,788</text>
+    <text x="1054.0" y="150" text-anchor="end" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#9a9aa0">contributions</text>
+    <text x="866.0" y="316" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#9a9aa0">3,482 commits · 290 PRs</text>
+  </g>
+  <text x="600" y="350" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#777" letter-spacing="3">4 SEASONS · 6,292 CAREER CONTRIBUTIONS · STILL PUSHING</text>
+</svg>
